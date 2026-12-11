@@ -194,6 +194,7 @@ content:
       - { name: endereco_mapa, label: Endereço para o mapa (Como chegar), type: string }
       - { name: busca_mapa, label: Texto de busca do mapa, type: string }
       - { name: link_google_maps, label: Link do Google Maps (Compartilhar → Copiar link), type: string }
+      - { name: coordenadas, label: "Coordenadas da igreja (latitude,longitude)", type: string }
       - { name: como_chegar, label: Texto da aba Como chegar (referência, estacionamento etc.), type: text }
       - name: horarios
         label: Horários dos cultos (etiquetas do topo)

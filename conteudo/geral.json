@@ -4,7 +4,7 @@
   "endereco": "R. Pedro Wickert, 80, Canudos, Novo Hamburgo",
   "endereco_mapa": "Rua Pedro Wickert, 80 - Canudos, Novo Hamburgo - RS",
   "busca_mapa": "Igreja Adventista do Sétimo Dia, Rua Pedro Wickert, 80, Canudos, Novo Hamburgo - RS",
-  "link_google_maps": "",
+  "link_google_maps": "https://www.google.com/maps/dir//Igreja+Adventista+do+S%C3%A9timo+Dia+-+Canudos,+R.+Pedro+Wickert,+80+-+Canudos,+Novo+Hamburgo+-+RS,+93511-970/@-29.6779776,-51.0623744,14z/data=!4m8!4m7!1m0!1m5!1m1!1s0x951943d653b45f79:0x6d3473ba5333fcde!2m2!1d-51.098134!2d-29.6752286",
   "como_chegar": "Estamos no bairro Canudos, em Novo Hamburgo. Chegue uns minutinhos antes: vai ser uma alegria receber você!",
   "horarios": [
     {
@@ -24,5 +24,6 @@
   "instagram": "adventistascanudos",
   "link_dizimo": "https://giving.7me.app/guest-donation/church/49883ad5-325d-4427-9c85-5bbfc478226f",
   "link_fotos": "https://drive.google.com/drive/folders/1ufnBglpm8pOP7sKpeiNWDZAt-g_kcPx4?usp=sharing",
-  "aviso": ""
+  "aviso": "",
+  "coordenadas": "-29.6752286,-51.098134"
 }

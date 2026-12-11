@@ -107,10 +107,11 @@ async function main() {
   $('chegar-txt').textContent = g.como_chegar || '';
   $('chegar-end').textContent = g.endereco_mapa || g.endereco || '';
   $('chegar-hor').textContent = (g.horarios || []).map(h => h.texto).join('  |  ');
-  $('mapa').src = `https://maps.google.com/maps?q=${q}&z=16&output=embed`;
+  const ll = (g.coordenadas || '').replace(/\s/g, '');
+  $('mapa').src = `https://maps.google.com/maps?q=${ll || q}&z=16&output=embed`;
   $('gmaps').href = g.link_google_maps || `https://www.google.com/maps/search/?api=1&query=${q}`;
-  $('waze').href = `https://waze.com/ul?q=${q}&navigate=yes`;
-  $('uber').href = `https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[formatted_address]=${q}`;
+  $('waze').href = ll ? `https://waze.com/ul?ll=${ll}&navigate=yes` : `https://waze.com/ul?q=${q}&navigate=yes`;
+  $('uber').href = `https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[formatted_address]=${q}` + (ll ? `&dropoff[latitude]=${ll.split(',')[0]}&dropoff[longitude]=${ll.split(',')[1]}` : '');
   if (g.aviso) { $('aviso').textContent = g.aviso; $('aviso').hidden = false; }
   $('rodape').innerHTML = `<span><b>${esc(g.nome)}</b> • <a href="#chegar">${esc(g.endereco)}</a></span><span><a href="#cremos">Em que cremos</a></span>` +
     (g.instagram ? `<span><a href="https://instagram.com/${esc(g.instagram)}" target="_blank" rel="noopener">Instagram @${esc(g.instagram)}</a></span>` : '') +
