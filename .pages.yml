@@ -106,6 +106,8 @@ content:
           - { name: titulo, label: Título, type: string }
           - { name: texto, label: "Ingredientes e modo de preparo", type: text }
           - { name: imagem, label: Foto (opcional), type: image }
+          - { name: fonte, label: "Fonte (opcional, ex.: livro)", type: string }
+      - { name: aviso, label: Aviso de saúde no fim da página, type: text }
 
   - name: asa
     label: "🤝 ASA"

@@ -1,6 +1,41 @@
 {
   "receitas": [
     {
+      "categoria": "Sucos e shakes",
+      "titulo": "Suco verde com erva-doce e abacaxi",
+      "texto": "Rende 2 copos (250 ml)\n\nIngredientes:\n• 2 xícaras de espinafre\n• 1 xícara de couve sem o talo (ou folhas de acelga)\n• 1 bulbo de erva-doce\n• 1 xícara de suco de abacaxi\n• 2 folhas de hortelã\n\nComo fazer:\nPasse o espinafre, a couve, a erva-doce e a hortelã na centrífuga. Misture o suco de abacaxi e adoce a gosto, se quiser.\n\nLeve e refrescante, com bastante vitamina K e vitamina C.",
+      "imagem": "",
+      "fonte": "Adaptado do livro \"O Poder Medicinal dos Sucos e Shakes\"."
+    },
+    {
+      "categoria": "Sucos e shakes",
+      "titulo": "Suco verde com maçã e limão",
+      "texto": "Rende 1 copo (250 ml)\n\nIngredientes:\n• 1 xícara de couve sem o talo picada (ou repolho ou acelga)\n• 1 xícara de espinafre\n• 1 ramo de brócolis\n• 1 maçã média com casca, sem as sementes\n• 2 colheres (sopa) de suco de limão\n\nComo fazer:\nPasse as folhas, o brócolis e a maçã na centrífuga e misture o suco de limão.\n\nUma forma gostosa de comer mais folhas verdes no dia a dia.",
+      "imagem": "",
+      "fonte": "Adaptado do livro \"O Poder Medicinal dos Sucos e Shakes\"."
+    },
+    {
+      "categoria": "Sucos e shakes",
+      "titulo": "Chá de canela com limão",
+      "texto": "Rende 1 xícara\n\nIngredientes:\n• 1 xícara de água\n• 1 ou 2 lascas de canela em pau (ou ½ a 1 colher de chá de canela em pó)\n• Algumas gotas de limão\n\nComo fazer:\nFerva a água, junte a canela e deixe ferver por 2 minutos. Desligue o fogo, tampe e espere mais 2 minutos. Coe e pingue o limão. Se quiser adoçar, prefira estévia.\n\nQuem usa remédio para diabetes deve conversar com o médico antes de tomar todos os dias.",
+      "imagem": "",
+      "fonte": "Adaptado do livro \"O Poder Medicinal dos Sucos e Shakes\"."
+    },
+    {
+      "categoria": "Sucos e shakes",
+      "titulo": "Shake de manga, abacate e canela",
+      "texto": "Rende 4 copos (250 ml)\n\nIngredientes:\n• 1 manga média\n• 1 abacate médio\n• 2 xícaras de leite de amêndoa\n• 2 colheres (chá) de canela em pó\n\nComo fazer:\nDescasque e tire o caroço da manga e do abacate. Bata tudo no liquidificador até ficar cremoso. Se quiser, adoce com algumas gotas de estévia.\n\nCremoso e nutritivo, pode substituir um lanche. Atenção: leva amêndoa.",
+      "imagem": "",
+      "fonte": "Adaptado do livro \"O Poder Medicinal dos Sucos e Shakes\"."
+    },
+    {
+      "categoria": "Sucos e shakes",
+      "titulo": "Vitamina de mamão com hibisco",
+      "texto": "Rende 2 copos (250 ml)\n\nIngredientes:\n• 2 xícaras de mamão sem casca, em pedaços\n• ½ xícara de suco de abacaxi\n• ½ xícara de chá de hibisco (já frio)\n\nComo fazer:\nBata tudo no liquidificador até ficar homogêneo. Se quiser, adoce com estévia.\n\nRica em vitamina C e boa para o intestino.",
+      "imagem": "",
+      "fonte": "Adaptado do livro \"O Poder Medicinal dos Sucos e Shakes\"."
+    },
+    {
       "categoria": "Café da manhã",
       "titulo": "Mingau de aveia com banana",
       "texto": "4 colheres de aveia, 1 xícara de bebida vegetal, 1 banana amassada e canela.",
@@ -18,5 +53,6 @@
       "texto": "Grão-de-bico cozido, limão, alho e azeite, batidos até ficar cremoso.",
       "imagem": ""
     }
-  ]
+  ],
+  "aviso": "As receitas são sugestões de alimentação saudável e não substituem a orientação do seu médico ou nutricionista. Não pare nenhum tratamento por conta própria."
 }

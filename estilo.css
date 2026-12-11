@@ -329,3 +329,4 @@ textarea.cx-in-t{border:2px solid #c9d2e0;border-radius:14px;padding:12px;font-s
   .cgrupo .crenca{border:0;border-top:1px solid #edf0f5;border-radius:0;padding:0 4px}
   .cgrupo .crenca:first-of-type{border-top:0}
 }
+#receitas{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
