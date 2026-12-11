@@ -268,3 +268,19 @@ textarea.cx-in-t{border:2px solid #c9d2e0;border-radius:14px;padding:12px;font-s
   .hero h1{font-size:clamp(58px,4.2vw,76px)}
   nav.tabs a{font-size:16px;padding:9px 16px}
 }
+
+/* Em que cremos */
+.herolinks{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;position:relative;z-index:1}
+.cremos-btn{color:#fff;font-weight:600;font-size:15px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4);padding:4px 0}
+.cremos-btn:hover{border-color:var(--gold);color:var(--gold)}
+.crencas{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;align-items:start}
+.cgrupo{display:grid;gap:8px}
+.cgrupo h3{font-size:18px;color:#b07a1e;margin-bottom:2px}
+.crenca{background:var(--surface);border:1px solid #e3e8ef;border-radius:14px;padding:0 16px}
+.crenca summary{cursor:pointer;list-style:none;display:flex;gap:12px;align-items:center;padding:12px 0;font-weight:600}
+.crenca summary::-webkit-details-marker{display:none}
+.crenca summary::after{content:"+";margin-left:auto;color:var(--muted);font-size:20px}
+.crenca[open] summary::after{content:"–"}
+.crenca .cn{flex:none;width:28px;height:28px;border-radius:50%;background:#eef3fb;color:var(--navy);display:grid;place-items:center;font-size:13px;font-weight:700}
+.crenca p{padding:0 0 12px 40px}
+.crenca p.hint{margin-top:-6px}

@@ -205,3 +205,27 @@ content:
       - { name: link_dizimo, label: Link de dízimos e ofertas (7me), type: string }
       - { name: link_fotos, label: Link da pasta de fotos, type: string }
       - { name: aviso, label: "Aviso no topo (deixe vazio para esconder)", type: text }
+
+  - name: crencas
+    label: Em que cremos
+    type: file
+    path: conteudo/crencas.json
+    fields:
+      - { name: introducao, label: Texto de abertura, type: text }
+      - { name: livro, label: Texto sobre o livro Nisto Cremos, type: text }
+      - { name: link_oficial, label: Link do site oficial, type: string }
+      - name: grupos
+        label: Grupos
+        type: object
+        list: true
+        fields:
+          - { name: nome, label: Nome do grupo, type: string }
+          - name: crencas
+            label: Crenças
+            type: object
+            list: true
+            fields:
+              - { name: numero, label: Número, type: number }
+              - { name: titulo, label: Título, type: string }
+              - { name: texto, label: Resumo, type: text }
+              - { name: versos, label: Versos bíblicos, type: string }

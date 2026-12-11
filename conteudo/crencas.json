@@ -1,0 +1,205 @@
+{
+  "introducao": "A Igreja Adventista do Sétimo Dia tem a Bíblia como única regra de fé. Estas são as nossas 28 crenças fundamentais, resumidas com as nossas palavras. Toque em cada uma para ler.",
+  "livro": "Para conhecer cada crença a fundo, leia o livro \"Nisto Cremos\", publicado pela Casa Publicadora Brasileira.",
+  "link_oficial": "https://www.adventistas.org/pt/institucional/crencas/",
+  "grupos": [
+    {
+      "nome": "Deus",
+      "crencas": [
+        {
+          "numero": 1,
+          "titulo": "As Escrituras Sagradas",
+          "texto": "A Bíblia é a Palavra de Deus, inspirada por Ele, e a regra segura para a nossa fé e a nossa vida.",
+          "versos": "2 Timóteo 3:16-17"
+        },
+        {
+          "numero": 2,
+          "titulo": "A Trindade",
+          "texto": "Há um só Deus, que existe em três pessoas eternas e unidas: Pai, Filho e Espírito Santo.",
+          "versos": "Mateus 28:19"
+        },
+        {
+          "numero": 3,
+          "titulo": "Deus Pai",
+          "texto": "O Pai é o Criador e a fonte de todo amor. Ele amou tanto o mundo que deu o seu Filho.",
+          "versos": "João 3:16"
+        },
+        {
+          "numero": 4,
+          "titulo": "Deus Filho",
+          "texto": "Jesus é Deus que se fez homem. Viveu sem pecado e nos mostra como Deus é.",
+          "versos": "João 1:1-3, 14"
+        },
+        {
+          "numero": 5,
+          "titulo": "Deus Espírito Santo",
+          "texto": "O Espírito Santo nos convence, nos guia à verdade e transforma o nosso coração.",
+          "versos": "João 16:7-13"
+        }
+      ]
+    },
+    {
+      "nome": "Humanidade",
+      "crencas": [
+        {
+          "numero": 6,
+          "titulo": "A Criação",
+          "texto": "Deus criou o mundo em seis dias e descansou no sétimo, dando-nos o sábado como memorial.",
+          "versos": "Gênesis 1 e 2"
+        },
+        {
+          "numero": 7,
+          "titulo": "A Natureza da Humanidade",
+          "texto": "Fomos criados à imagem de Deus, livres para amar e escolher. O pecado nos afastou, mas Deus quer nos restaurar.",
+          "versos": "Gênesis 1:26-28"
+        }
+      ]
+    },
+    {
+      "nome": "Salvação",
+      "crencas": [
+        {
+          "numero": 8,
+          "titulo": "O Grande Conflito",
+          "texto": "Vivemos no meio de um conflito entre o bem e o mal, entre Cristo e Satanás, que Deus vai encerrar de vez.",
+          "versos": "Apocalipse 12:7-9"
+        },
+        {
+          "numero": 9,
+          "titulo": "Vida, Morte e Ressurreição de Cristo",
+          "texto": "Jesus viveu, morreu em nosso lugar e ressuscitou. Na cruz está a nossa única esperança.",
+          "versos": "1 Coríntios 15:3-4"
+        },
+        {
+          "numero": 10,
+          "titulo": "A Experiência da Salvação",
+          "texto": "A salvação é um presente de Deus, recebido pela fé em Jesus, e não algo que conquistamos.",
+          "versos": "Efésios 2:8-10"
+        },
+        {
+          "numero": 11,
+          "titulo": "Crescimento em Cristo",
+          "texto": "Com Jesus somos livres do medo e do mal, e crescemos todos os dias pela oração, pela Palavra e pelo serviço.",
+          "versos": "Colossenses 2:6"
+        }
+      ]
+    },
+    {
+      "nome": "Igreja",
+      "crencas": [
+        {
+          "numero": 12,
+          "titulo": "A Igreja",
+          "texto": "A igreja é a família de quem crê em Jesus, reunida para adorar, ter comunhão e servir.",
+          "versos": "Efésios 1:22-23"
+        },
+        {
+          "numero": 13,
+          "titulo": "O Remanescente e sua Missão",
+          "texto": "Nos últimos dias, Deus chama um povo para anunciar a todos o evangelho eterno e a volta de Jesus.",
+          "versos": "Apocalipse 14:6-12"
+        },
+        {
+          "numero": 14,
+          "titulo": "Unidade no Corpo de Cristo",
+          "texto": "Em Jesus somos um só povo, de todas as raças, culturas e origens.",
+          "versos": "Gálatas 3:27-29"
+        },
+        {
+          "numero": 15,
+          "titulo": "O Batismo",
+          "texto": "O batismo por imersão é a declaração pública da nossa fé e da nossa nova vida com Jesus.",
+          "versos": "Romanos 6:1-6"
+        },
+        {
+          "numero": 16,
+          "titulo": "A Ceia do Senhor",
+          "texto": "Na Santa Ceia lembramos a morte de Jesus e, no lava-pés, aprendemos a servir com humildade.",
+          "versos": "1 Coríntios 11:23-26; João 13:1-17"
+        },
+        {
+          "numero": 17,
+          "titulo": "Dons e Ministérios Espirituais",
+          "texto": "Deus dá dons a cada membro para servir a igreja e as pessoas ao nosso redor.",
+          "versos": "1 Coríntios 12"
+        },
+        {
+          "numero": 18,
+          "titulo": "O Dom de Profecia",
+          "texto": "Deus fala por meio de profetas. Cremos que Ellen G. White recebeu esse dom, sempre à luz da Bíblia.",
+          "versos": "Joel 2:28-29; Apocalipse 19:10"
+        }
+      ]
+    },
+    {
+      "nome": "Vida cristã",
+      "crencas": [
+        {
+          "numero": 19,
+          "titulo": "A Lei de Deus",
+          "texto": "Os Dez Mandamentos mostram o amor de Deus. Nós os guardamos por amor, não para ganhar a salvação.",
+          "versos": "Êxodo 20:1-17; João 14:15"
+        },
+        {
+          "numero": 20,
+          "titulo": "O Sábado",
+          "texto": "O sábado, do pôr do sol de sexta ao pôr do sol de sábado, é um presente de Deus para descanso e comunhão.",
+          "versos": "Gênesis 2:1-3; Êxodo 20:8-11"
+        },
+        {
+          "numero": 21,
+          "titulo": "Mordomia",
+          "texto": "Tudo o que temos vem de Deus: tempo, talentos, saúde e recursos. Devolvemos o dízimo e ofertamos com gratidão.",
+          "versos": "Malaquias 3:8-12"
+        },
+        {
+          "numero": 22,
+          "titulo": "Conduta Cristã",
+          "texto": "Queremos viver de um jeito que honre a Deus, cuidando do corpo, da mente e das escolhas do dia a dia.",
+          "versos": "1 Coríntios 10:31; Filipenses 4:8"
+        },
+        {
+          "numero": 23,
+          "titulo": "O Casamento e a Família",
+          "texto": "O casamento é uma aliança de amor criada por Deus, e a família é lugar de cuidado e fé.",
+          "versos": "Gênesis 2:18-25"
+        }
+      ]
+    },
+    {
+      "nome": "Eventos finais",
+      "crencas": [
+        {
+          "numero": 24,
+          "titulo": "O Ministério de Cristo no Santuário Celestial",
+          "texto": "Jesus é o nosso intercessor no céu e completa ali a obra de salvação antes de voltar.",
+          "versos": "Hebreus 8:1-2"
+        },
+        {
+          "numero": 25,
+          "titulo": "A Segunda Vinda de Cristo",
+          "texto": "Jesus vai voltar de forma literal e visível, e essa é a grande esperança da igreja.",
+          "versos": "João 14:1-3; Atos 1:9-11"
+        },
+        {
+          "numero": 26,
+          "titulo": "Morte e Ressurreição",
+          "texto": "A morte é como um sono. Os salvos vão ressuscitar quando Jesus voltar.",
+          "versos": "1 Tessalonicenses 4:13-17"
+        },
+        {
+          "numero": 27,
+          "titulo": "O Milênio e o Fim do Pecado",
+          "texto": "Depois da volta de Jesus vêm os mil anos, e ao final o pecado e o mal deixam de existir para sempre.",
+          "versos": "Apocalipse 20"
+        },
+        {
+          "numero": 28,
+          "titulo": "A Nova Terra",
+          "texto": "Deus vai fazer novas todas as coisas, e viveremos com Ele, sem dor, sem morte e sem lágrimas.",
+          "versos": "Apocalipse 21:1-5"
+        }
+      ]
+    }
+  ]
+}

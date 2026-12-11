@@ -88,8 +88,12 @@ function renderClube(c, cls, logo, nome) {
 
 async function main() {
   renderSun();
-  const [g, de, pr, ag, me, li, re, asa, cl, no, cx] = await Promise.all(['geral','destaques','pregadores','agenda','meditacao','lideres','receitas','asa','clubes','noticias','conexao'].map(load));
+  const [g, de, pr, ag, me, li, re, asa, cl, no, cx, cr] = await Promise.all(['geral','destaques','pregadores','agenda','meditacao','lideres','receitas','asa','clubes','noticias','conexao','crencas'].map(load));
   setupConexao(cx, g);
+  $('cremos-intro').textContent = cr.introducao || '';
+  $('cremos-livro').textContent = cr.livro || '';
+  $('cremos-link').href = cr.link_oficial || '#'; $('cremos-link').hidden = !cr.link_oficial;
+  $('crencas').innerHTML = (cr.grupos || []).map(gr => `<div class="cgrupo"><h3>${esc(gr.nome)}</h3>${(gr.crencas || []).map(c => `<details class="crenca"><summary><span class="cn">${esc(c.numero)}</span>${esc(c.titulo)}</summary><p>${esc(c.texto)}</p>${c.versos ? `<p class="hint">📖 ${esc(c.versos)}</p>` : ''}</details>`).join('')}</div>`).join('');
 
   // geral
   $('brand').innerHTML = `${esc(g.nome || 'IASD Canudos')}<small>${esc(g.cidade || '')}</small>`;
@@ -108,7 +112,7 @@ async function main() {
   $('waze').href = `https://waze.com/ul?q=${q}&navigate=yes`;
   $('uber').href = `https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[formatted_address]=${q}`;
   if (g.aviso) { $('aviso').textContent = g.aviso; $('aviso').hidden = false; }
-  $('rodape').innerHTML = `<span><b>${esc(g.nome)}</b> • <a href="#chegar">${esc(g.endereco)}</a></span>` +
+  $('rodape').innerHTML = `<span><b>${esc(g.nome)}</b> • <a href="#chegar">${esc(g.endereco)}</a></span><span><a href="#cremos">Em que cremos</a></span>` +
     (g.instagram ? `<span><a href="https://instagram.com/${esc(g.instagram)}" target="_blank" rel="noopener">Instagram @${esc(g.instagram)}</a></span>` : '') +
     (g.link_whatsapp ? `<span><a href="${esc(g.link_whatsapp)}" target="_blank" rel="noopener">Grupo de avisos no WhatsApp</a></span>` : '') +
     (g.link_dizimo ? `<span><a href="${esc(g.link_dizimo)}" target="_blank" rel="noopener">Dízimos e ofertas</a></span>` : '');
@@ -219,7 +223,7 @@ function setupConexao(cfg, g) {
 }
 
 // ---------- Abas ----------
-const views = ['inicio','pregadores','agenda','chegar','pordosol','apps','lideres','receitas','asa','clubes','noticias','fotos'];
+const views = ['inicio','pregadores','agenda','chegar','pordosol','apps','lideres','receitas','asa','clubes','noticias','fotos','cremos'];
 function show() {
   const h = location.hash.slice(1), v = views.includes(h) ? h : 'inicio';
   views.forEach(n => { $('v-' + n).hidden = n !== v; });
