@@ -284,3 +284,13 @@ textarea.cx-in-t{border:2px solid #c9d2e0;border-radius:14px;padding:12px;font-s
 .crenca .cn{flex:none;width:28px;height:28px;border-radius:50%;background:#eef3fb;color:var(--navy);display:grid;place-items:center;font-size:13px;font-weight:700}
 .crenca p{padding:0 0 12px 40px}
 .crenca p.hint{margin-top:-6px}
+
+/* botões abaixo do Muito prazer */
+.acoes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:560px){.acoes{grid-template-columns:1fr}}
+.acao{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--navy);background:#fff;border:1px solid #d6e0ef;border-radius:20px;padding:16px 18px}
+.acao:hover{border-color:var(--navy)}
+.acao .ai{flex:none;width:44px;height:44px;border-radius:14px;background:#eef3fb;display:grid;place-items:center;font-size:22px}
+.acao b{display:block;font-family:var(--display);font-size:18px}
+.acao small{display:block;color:var(--muted);font-size:14px}
+.acao.wa2 .ai{background:#e4f8ec}
