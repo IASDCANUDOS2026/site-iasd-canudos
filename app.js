@@ -163,7 +163,7 @@ const CX = [
 ];
 function setupConexao(cfg, g) {
   const pronto = cfg.ativo && cfg.link_formulario_google;
-  const preview = /preview-conexao/.test(location.search);
+  const preview = cfg.mostrar_previa || /preview-conexao/.test(location.search);
   if (!pronto && !preview) return;
   $('conexao-tit').textContent = cfg.titulo || 'Muito prazer!';
   $('conexao-cha').textContent = cfg.chamada || 'Primeira vez conosco? Clique aqui';
