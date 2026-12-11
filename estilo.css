@@ -294,3 +294,38 @@ textarea.cx-in-t{border:2px solid #c9d2e0;border-radius:14px;padding:12px;font-s
 .acao b{display:block;font-family:var(--display);font-size:18px}
 .acao small{display:block;color:var(--muted);font-size:14px}
 .acao.wa2 .ai{background:#e4f8ec}
+
+/* ===== Computador (>= 1000px): faixa azul de ponta a ponta, fundo suave, cartões brancos ===== */
+@media (min-width:1000px){
+  body{background:#f3f6fb}
+  header.top{background:var(--navy);padding-block:22px 0;position:relative;overflow:hidden;border-bottom:4px solid var(--gold)}
+  header.top::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 420px at 85% 30%,rgba(31,92,171,.55),transparent 70%);pointer-events:none}
+  header.top .wrap{position:relative}
+  .brand{color:#fff}.brand small{color:#a9bad3}
+  .logo{background:rgba(255,255,255,.1)}
+  .hero{background:transparent;box-shadow:none;border-radius:0;margin-top:0;padding:56px 0 64px;
+    grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-areas:"t s" "p s" "c s";column-gap:64px;row-gap:18px;align-items:start;overflow:visible}
+  .hero h1{grid-area:t;max-width:14ch;font-size:clamp(52px,4.6vw,80px)}
+  .hero p{grid-area:p;font-size:19px;max-width:44ch}
+  .hero .chips{grid-area:c}
+  .hero .sun{grid-area:s;grid-template-columns:1fr;gap:14px;align-self:end}
+  .sun div{background:rgba(255,255,255,.08);backdrop-filter:blur(2px);padding:16px 20px}
+  .sun b{font-size:40px}
+  .hero .predio{right:-4%;bottom:-70px;width:min(760px,58%);opacity:.16}
+  nav.tabs{background:rgba(255,255,255,.97);box-shadow:0 6px 18px rgba(0,35,76,.06);border-bottom:0}
+  nav.tabs .wrap{justify-content:center}
+  main{padding-block:36px 72px}
+  .card,.ann,.pr,.app,.ag,.acao,.crenca{background:#fff}
+  .conexao{background:#fff;border-color:#d6e0ef;padding:24px 28px}
+  .conexao .c1{font-size:30px}
+  footer{background:var(--navy);color:#cfd9e8;margin-top:20px}
+  footer .wrap{border-top:0;color:#cfd9e8;padding-block:30px 40px}
+  footer b,footer a{color:#fff}
+  /* Em que cremos: uma coluna central, grupos em cartões */
+  #v-cremos{max-width:920px;margin-inline:auto}
+  .crencas{grid-template-columns:1fr;gap:22px}
+  .cgrupo{background:#fff;border:1px solid #e3e8ef;border-radius:22px;padding:18px 22px;gap:0;box-shadow:0 6px 20px rgba(0,35,76,.05)}
+  .cgrupo h3{font-size:20px;margin-bottom:6px}
+  .cgrupo .crenca{border:0;border-top:1px solid #edf0f5;border-radius:0;padding:0 4px}
+  .cgrupo .crenca:first-of-type{border-top:0}
+}
