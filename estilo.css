@@ -255,3 +255,4 @@ textarea.cx-in-t{border:2px solid #c9d2e0;border-radius:14px;padding:12px;font-s
 .conexao .c2{font-size:15px;font-weight:500;color:var(--muted);grid-column:1}
 .conexao .c3{position:static;grid-column:2;grid-row:1 / span 2;opacity:1;letter-spacing:0;text-transform:none;font-size:15px;background:var(--gold);color:var(--navy);padding:10px 16px;border-radius:999px;white-space:nowrap}
 @media (max-width:420px){.conexao{grid-template-columns:1fr}.conexao .c3{grid-column:1;grid-row:auto;justify-self:start;margin-top:8px}}
+.emo-line{width:1.15em;height:1em;vertical-align:-.08em;margin-right:8px}
