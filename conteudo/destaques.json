@@ -1,0 +1,50 @@
+{
+  "subtitulo": "Sábado, 28 de novembro de 2026.",
+  "anuncios": [
+    {
+      "titulo": "Encontros com Saúde",
+      "quando": "Hoje • 15h",
+      "texto": "Com o Prof. Carlos Otávio, aqui na IASD Canudos. Informações: (51) 99949-0716.",
+      "imagem": "imagens/encontros-com-saude.jpg",
+      "arte_inteira": true,
+      "botoes": []
+    },
+    {
+      "titulo": "Celebração JA: ReConectados",
+      "quando": "Hoje • 17h",
+      "texto": "Na Igreja Central de Novo Hamburgo, com investidura de líderes JA e lançamento do Ministério Jovem 2027.",
+      "imagem": "imagens/celebracao-ja.jpg",
+      "arte_inteira": true,
+      "botoes": []
+    },
+    {
+      "titulo": "Mutirão de Natal: Desafio 1",
+      "quando": "Até domingo, 29/11",
+      "texto": "Cada 1 litro de leite vale +30 pontos. Um pacote de 500 g de leite em pó faz 4 litros!",
+      "imagem": "imagens/mutirao-desafio-1.jpg",
+      "arte_inteira": true,
+      "botoes": []
+    },
+    {
+      "titulo": "Missão Calebe: culto de consagração",
+      "quando": "11/12 • 19h30",
+      "texto": "Com o Pr. Giliard G. Ferreira e entrega das camisetas.",
+      "imagem": "imagens/missao-calebe.jpg",
+      "arte_inteira": true,
+      "botoes": []
+    },
+    {
+      "titulo": "Reforma da igreja",
+      "quando": "Faltam R$ 1.877,53",
+      "texto": "Vamos juntos terminar essa obra! Contribua pelo 7me ou no ofertório.",
+      "imagem": "imagens/reforma.jpg",
+      "arte_inteira": false,
+      "botoes": [
+        {
+          "texto": "Contribuir pelo 7me",
+          "link": "https://giving.7me.app/guest-donation/church/49883ad5-325d-4427-9c85-5bbfc478226f"
+        }
+      ]
+    }
+  ]
+}

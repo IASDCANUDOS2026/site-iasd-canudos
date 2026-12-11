@@ -1,0 +1,50 @@
+{
+  "desbravadores": {
+    "idade": "10 a 15 anos",
+    "texto": "Acampamentos, trilhas, ordem unida, primeiros socorros, especialidades e projetos de serviço à comunidade. Tudo isso com um objetivo: formar jovens fortes no caráter e na fé.",
+    "classes": [
+      {
+        "nome": "Amigo"
+      },
+      {
+        "nome": "Companheiro"
+      },
+      {
+        "nome": "Pesquisador"
+      },
+      {
+        "nome": "Pioneiro"
+      },
+      {
+        "nome": "Excursionista"
+      },
+      {
+        "nome": "Guia"
+      }
+    ],
+    "reunioes": "Dia e horário a confirmar",
+    "matricula": "Período, valor, documentos, uniforme e seguro a confirmar",
+    "diretoria": "Nome e WhatsApp a confirmar"
+  },
+  "aventureiros": {
+    "idade": "6 a 9 anos",
+    "texto": "As crianças aprendem brincando sobre Deus, a família, a natureza e a comunidade, com atividades feitas para a idade delas. E os pais participam junto!",
+    "classes": [
+      {
+        "nome": "Abelhinhas Laboriosas"
+      },
+      {
+        "nome": "Luminares"
+      },
+      {
+        "nome": "Edificadores"
+      },
+      {
+        "nome": "Mãos Ajudadoras"
+      }
+    ],
+    "reunioes": "Dia e horário a confirmar",
+    "matricula": "Período, valor, documentos, uniforme e seguro a confirmar",
+    "diretoria": "Nome e WhatsApp a confirmar"
+  }
+}

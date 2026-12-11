@@ -1,0 +1,22 @@
+{
+  "receitas": [
+    {
+      "categoria": "Café da manhã",
+      "titulo": "Mingau de aveia com banana",
+      "texto": "4 colheres de aveia, 1 xícara de bebida vegetal, 1 banana amassada e canela.",
+      "imagem": ""
+    },
+    {
+      "categoria": "Almoço",
+      "titulo": "Escondidinho de lentilha",
+      "texto": "Lentilha temperada coberta com purê de mandioca. Rende 6 porções.",
+      "imagem": ""
+    },
+    {
+      "categoria": "Lanche",
+      "titulo": "Pasta de grão-de-bico",
+      "texto": "Grão-de-bico cozido, limão, alho e azeite, batidos até ficar cremoso.",
+      "imagem": ""
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>IASD Canudos</title>
+<meta name="description" content="Igreja Adventista do Sétimo Dia de Canudos, Novo Hamburgo: destaques da semana, agenda, pregadores e muito mais.">
+<link rel="icon" href="imagens/logo-iasd.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brandrow"><div class="logo"><img src="imagens/logo-iasd.svg" alt="Logo da Igreja Adventista"></div>
+    <div class="brand" id="brand">IASD Canudos<small>Novo Hamburgo • RS</small></div></div>
+  <div class="hero">
+    <svg class="doodle d-mega" viewBox="0 0 200 160" aria-hidden="true"><g stroke="#14284a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M40 70 L120 30 L120 130 L40 100 Z" fill="#f2b94b"/><rect x="18" y="68" width="26" height="34" rx="8" fill="#fff"/><path d="M60 100 L70 140 L90 140 L82 106" fill="#fff"/><path d="M140 55 L168 40 M146 80 L180 80 M140 105 L168 120" fill="none" stroke="#ff7a59"/></g></svg>
+    <svg class="doodle d-star1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 L14 10 L23 12 L14 14 L12 23 L10 14 L1 12 L10 10 Z" fill="#f2b94b"/></svg>
+    <svg class="doodle d-star2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 L14 10 L23 12 L14 14 L12 23 L10 14 L1 12 L10 10 Z" fill="#8fd3ff"/></svg>
+    <h1 id="hero-title">Feliz sábado! <span>Que bom ter você aqui.</span></h1>
+    <p id="hero-text"></p>
+    <div class="chips" id="chips"></div>
+    <div class="sun" id="sunhero"></div>
+    <a class="wa" id="wa" href="#" target="_blank" rel="noopener">💬 Entrar no grupo de avisos no WhatsApp</a>
+  </div>
+</div></header>
+
+<nav class="tabs" aria-label="Seções"><div class="wrap">
+  <a href="#inicio">📣 Destaques</a><a href="#pregadores">🎤 Pregadores</a><a href="#agenda">📅 Agenda</a><a href="#pordosol">🌅 Pôr do sol</a><a href="#apps">📱 Apps e dízimo</a><a href="#lideres">🙌 Líderes</a><a href="#receitas">🥗 Receitas</a><a href="#asa">🤝 ASA</a><a href="#clubes">⛺ Desbravadores e Aventureiros</a><a href="#noticias">📰 Notícias</a><a href="#fotos">📸 Fotos</a>
+</div></nav>
+
+<main class="wrap">
+<p class="card" id="aviso" hidden></p>
+
+<section class="view" id="v-inicio">
+  <div class="sechead"><svg class="tee" viewBox="0 0 120 110" aria-hidden="true"><g stroke="#14284a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M38 10 L18 20 L4 44 L22 54 L30 42 L30 104 L90 104 L90 42 L98 54 L116 44 L102 20 L82 10 Q60 30 38 10 Z" fill="#8fd3ff"/><path d="M60 52 C54 44 42 48 46 58 C49 65 60 72 60 72 C60 72 71 65 74 58 C78 48 66 44 60 52 Z" fill="#ff7a59"/></g></svg><h2><span class="emo">📣</span><u>Destaques</u> da semana</h2><p class="lead" id="dest-sub"></p></div>
+  <div class="grid" id="dest"></div>
+</section>
+
+<section class="view" id="v-pregadores" hidden>
+  <div class="sechead"><h2><span class="emo">🎤</span>Quem <u>prega</u> esta semana</h2><p class="lead">Quem vai trazer a mensagem nos próximos cultos.</p></div>
+  <div class="preachers" id="preg"></div>
+</section>
+
+<section class="view" id="v-agenda" hidden>
+  <div class="sechead"><h2><span class="emo">📅</span><u>Agenda</u> da igreja</h2><p class="lead">Os cultos de toda semana e a programação do ano inteiro.</p></div>
+  <div class="agenda" id="fixos"></div>
+  <div class="agenda" id="eventos"></div>
+  <button class="btn" id="verpassados" type="button" hidden>Ver eventos que já passaram</button>
+  <div class="agenda" id="passados" hidden></div>
+</section>
+
+<section class="view" id="v-pordosol" hidden>
+  <div class="sechead"><h2><span class="emo">🌅</span><u>Pôr do sol</u></h2><p class="lead">Horários para Novo Hamburgo, calculados automaticamente. O sábado começa no pôr do sol de sexta e termina no pôr do sol de sábado.</p></div>
+  <div class="sunbig" id="sunbig"></div>
+  <div class="card medit" id="medit"></div>
+  <div style="display:grid;gap:10px"><h3>Próximas semanas</h3><table class="sunt"><thead><tr><th>Semana</th><th>Sexta (abertura)</th><th>Sábado (encerramento)</th></tr></thead><tbody id="suntab"></tbody></table></div>
+</section>
+
+<section class="view" id="v-apps" hidden>
+  <div class="sechead"><h2><span class="emo">📱</span><u>Apps</u> e dízimo</h2><p class="lead" id="devmsg">Toque no botão para abrir o app. Se ainda não tiver, ele abre a loja para baixar.</p></div>
+  <div class="card give7"><span class="sticker">Sem baixar nada!</span><h3>💛 Dízimos e ofertas da IASD Canudos</h3><p>Abre a página oficial do 7me já com a nossa igreja escolhida. É só preencher o valor do dízimo e da oferta e seguir os passos.</p><div class="btns"><a class="btn primary" id="dizimo" href="#" target="_blank" rel="noopener">Devolver dízimo e ofertar</a></div></div>
+  <div class="apps">
+    <div class="app"><div class="top"><div class="icon i7">7me</div><div><h3>7me</h3><p class="hint">App oficial da Igreja Adventista: dízimos, ofertas e a sua igreja local.</p></div></div><div class="btns" data-app="7me"></div></div>
+    <div class="app"><div class="top"><div class="icon ies">ES</div><div><h3>Escola Sabatina</h3><p class="hint">A lição da semana dos jovens e dos adultos. Na loja aparece como "Sabbath School &amp; PM", com o ícone azul.</p></div></div><div class="btns" data-app="es"></div></div>
+    <div class="app"><div class="top"><div class="icon iegw">EGW</div><div><h3>Ellen G. White</h3><p class="hint">Todos os livros de Ellen G. White, a Bíblia e audiolivros. Na loja aparece como "EGW Writings".</p></div></div><div class="btns" data-app="egw"></div></div>
+  </div>
+</section>
+
+<section class="view" id="v-lideres" hidden>
+  <div class="sechead"><h2><span class="emo">🙌</span>Nossos <u>líderes</u></h2><p class="lead" id="lid-intro"></p></div>
+  <div class="leaders" id="lideres"></div>
+</section>
+
+<section class="view" id="v-receitas" hidden>
+  <div class="sechead"><h2><span class="emo">🥗</span><u>Receitas</u> saudáveis</h2><p class="lead">Sugestões do Ministério da Saúde da igreja.</p></div>
+  <div class="cards" id="receitas"></div>
+</section>
+
+<section class="view" id="v-asa" hidden>
+  <div class="sechead"><h2><span class="emo">🤝</span><u>ASA</u></h2><p class="lead">Ação Solidária Adventista</p></div>
+  <div class="card asa-hero"><h3>O que é a ASA?</h3><p class="texto" id="asa-oque"></p></div>
+  <div style="display:grid;gap:10px"><h3>O que a ASA faz</h3><div class="cards" id="asa-areas"></div></div>
+  <div class="card"><span class="tag">Por que participar</span><h3>Quem ajuda também é transformado ✨</h3><ul class="clean" id="asa-benef"></ul></div>
+  <div class="give"><h3>🧡 Ajude a ASA</h3><p id="asa-ajuda"></p><a class="btn" id="asa-oferta" href="#" target="_blank" rel="noopener" style="justify-self:start">Ofertar pelo 7me</a><p id="asa-contato" style="font-size:14px"></p></div>
+</section>
+
+<section class="view" id="v-clubes" hidden>
+  <div class="sechead"><h2><span class="emo">⛺</span>Desbravadores e <u>Aventureiros</u></h2><p class="lead">Os clubes da igreja para crianças e adolescentes: aventura, amizade, serviço e muito de Jesus.</p></div>
+  <div id="clubes" style="display:grid;gap:22px"></div>
+</section>
+
+<section class="view" id="v-noticias" hidden>
+  <div class="sechead"><h2><span class="emo">📰</span><u>Notícias</u></h2><p class="lead">O que aconteceu na nossa igreja.</p></div>
+  <div class="cards" id="noticias"></div>
+</section>
+
+<section class="view" id="v-fotos" hidden>
+  <div class="sechead"><h2><span class="emo">📸</span><u>Fotos</u></h2><p class="lead">Os momentos especiais da nossa igreja. Veja, baixe e compartilhe!</p></div>
+  <div class="hero" style="margin-top:0"><h1 style="font-size:clamp(30px,6vw,44px)">Galeria <span>da IASD Canudos</span></h1><p>Todas as fotos ficam numa pasta do Google Drive. Não precisa ter conta Google.</p><a class="btn primary" id="fotos" href="#" target="_blank" rel="noopener" style="justify-self:start;position:relative;z-index:1">Ver todas as fotos</a></div>
+  <p class="hint">Tirou uma foto bonita na igreja? Mande para a equipe de comunicação pelo grupo de avisos no WhatsApp.</p>
+</section>
+</main>
+
+<footer><div class="doodles" aria-hidden="true">🎉 📣 👕 ⛺ 🙏 💛</div><div class="wrap" id="rodape"></div></footer>
+<script src="app.js"></script>
+</body>
+</html>

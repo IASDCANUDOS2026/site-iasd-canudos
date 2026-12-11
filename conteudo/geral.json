@@ -1,0 +1,24 @@
+{
+  "nome": "IASD Canudos",
+  "cidade": "Novo Hamburgo • RS",
+  "endereco": "R. Pedro Wickert, 80, Canudos, Novo Hamburgo",
+  "horarios": [
+    {
+      "texto": "Sábado • 8h45"
+    },
+    {
+      "texto": "Domingo • 19h30"
+    },
+    {
+      "texto": "Quarta • 19h30"
+    }
+  ],
+  "boas_vindas_titulo": "Feliz sábado!",
+  "boas_vindas_destaque": "Que bom ter você aqui.",
+  "boas_vindas_texto": "Tudo o que acontece na nossa igreja nesta semana, num só lugar.",
+  "link_whatsapp": "https://chat.whatsapp.com/EnzsJFFQScc5YDEmzqh6I0",
+  "instagram": "adventistascanudos",
+  "link_dizimo": "https://giving.7me.app/guest-donation/church/49883ad5-325d-4427-9c85-5bbfc478226f",
+  "link_fotos": "https://drive.google.com/drive/folders/1ufnBglpm8pOP7sKpeiNWDZAt-g_kcPx4?usp=sharing",
+  "aviso": ""
+}

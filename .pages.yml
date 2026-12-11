@@ -1,0 +1,205 @@
+# Painel de edição do site (Pages CMS - https://app.pagescms.org)
+media:
+  input: imagens
+  output: imagens
+
+content:
+  - name: destaques
+    label: "📣 Destaques da semana"
+    type: file
+    path: conteudo/destaques.json
+    fields:
+      - { name: subtitulo, label: "Data da semana (ex.: Sábado, 12 de dezembro de 2026.)", type: string }
+      - name: anuncios
+        label: Anúncios
+        type: object
+        list: true
+        fields:
+          - { name: titulo, label: Título, type: string, required: true }
+          - { name: quando, label: "Quando (ex.: Hoje • 15h)", type: string }
+          - { name: texto, label: Texto, type: text }
+          - { name: imagem, label: Arte ou foto, type: image }
+          - { name: arte_inteira, label: "Mostrar a arte inteira, sem cortar", type: boolean, default: true }
+          - name: botoes
+            label: Botões (opcional)
+            type: object
+            list: true
+            fields:
+              - { name: texto, label: Texto do botão, type: string }
+              - { name: link, label: Link, type: string }
+
+  - name: pregadores
+    label: "🎤 Pregadores"
+    type: file
+    path: conteudo/pregadores.json
+    fields:
+      - name: pregadores
+        label: Pregadores
+        type: object
+        list: true
+        fields:
+          - { name: dia, label: "Dia (ex.: Sábado, 12/12)", type: string }
+          - { name: nome, label: Nome, type: string, required: true }
+          - { name: funcao, label: "Função ou tema", type: string }
+          - { name: horario, label: Horário, type: string }
+          - { name: foto, label: "Foto (quadrada fica melhor)", type: image }
+
+  - name: agenda
+    label: "📅 Agenda do ano"
+    type: file
+    path: conteudo/agenda.json
+    fields:
+      - name: fixos
+        label: Cultos de toda semana
+        type: object
+        list: true
+        fields:
+          - { name: dia, label: Dia, type: string }
+          - { name: texto, label: Texto, type: string }
+      - name: eventos
+        label: "Eventos (aparecem sozinhos em ordem de data; os que já passaram somem)"
+        type: object
+        list: true
+        fields:
+          - { name: data, label: Data, type: date, required: true }
+          - { name: data_fim, label: "Data final (só se durar mais de um dia)", type: date }
+          - { name: titulo, label: Título, type: string, required: true }
+          - { name: detalhes, label: "Detalhes (horário, local)", type: string }
+
+  - name: meditacao
+    label: "🌅 Meditação do pôr do sol"
+    type: file
+    path: conteudo/meditacao.json
+    fields:
+      - { name: titulo, label: Título, type: string }
+      - { name: data, label: "Data (ex.: 12/12/2026)", type: string }
+      - { name: texto, label: Texto, type: text }
+      - { name: imagem, label: Imagem (opcional), type: image }
+
+  - name: lideres
+    label: "🙌 Líderes dos departamentos"
+    type: file
+    path: conteudo/lideres.json
+    fields:
+      - { name: introducao, label: Texto de abertura, type: text }
+      - name: lideres
+        label: Líderes
+        type: object
+        list: true
+        fields:
+          - { name: departamento, label: Departamento, type: string }
+          - { name: nome, label: Nome, type: string, required: true }
+          - { name: funcao, label: Função, type: string }
+          - { name: foto, label: "Foto (quadrada fica melhor)", type: image }
+
+  - name: receitas
+    label: "🥗 Receitas"
+    type: file
+    path: conteudo/receitas.json
+    fields:
+      - name: receitas
+        label: Receitas
+        type: object
+        list: true
+        fields:
+          - { name: categoria, label: "Categoria (ex.: Almoço)", type: string }
+          - { name: titulo, label: Título, type: string }
+          - { name: texto, label: "Ingredientes e modo de preparo", type: text }
+          - { name: imagem, label: Foto (opcional), type: image }
+
+  - name: asa
+    label: "🤝 ASA"
+    type: file
+    path: conteudo/asa.json
+    fields:
+      - { name: o_que_e, label: O que é a ASA, type: text }
+      - name: areas
+        label: O que a ASA faz
+        type: object
+        list: true
+        fields:
+          - { name: etiqueta, label: Etiqueta, type: string }
+          - { name: titulo, label: Título, type: string }
+          - { name: texto, label: Texto, type: text }
+      - name: beneficios
+        label: Por que participar
+        type: object
+        list: true
+        fields:
+          - { name: texto, label: Texto, type: string }
+      - { name: como_ajudar, label: Como ajudar, type: text }
+      - { name: dias_e_contato, label: Dias de entrega e contato, type: text }
+
+  - name: clubes
+    label: "⛺ Desbravadores e Aventureiros"
+    type: file
+    path: conteudo/clubes.json
+    fields:
+      - name: desbravadores
+        label: Desbravadores
+        type: object
+        fields:
+          - { name: idade, label: Faixa de idade, type: string }
+          - { name: texto, label: Texto, type: text }
+          - name: classes
+            label: Classes
+            type: object
+            list: true
+            fields:
+              - { name: nome, label: Nome, type: string }
+          - { name: reunioes, label: "Reuniões (dia, horário, local)", type: text }
+          - { name: matricula, label: "Matrícula (período, valor, documentos)", type: text }
+          - { name: diretoria, label: "Diretoria e contato", type: text }
+      - name: aventureiros
+        label: Aventureiros
+        type: object
+        fields:
+          - { name: idade, label: Faixa de idade, type: string }
+          - { name: texto, label: Texto, type: text }
+          - name: classes
+            label: Classes
+            type: object
+            list: true
+            fields:
+              - { name: nome, label: Nome, type: string }
+          - { name: reunioes, label: "Reuniões (dia, horário, local)", type: text }
+          - { name: matricula, label: "Matrícula (período, valor, documentos)", type: text }
+          - { name: diretoria, label: "Diretoria e contato", type: text }
+
+  - name: noticias
+    label: "📰 Notícias"
+    type: file
+    path: conteudo/noticias.json
+    fields:
+      - name: noticias
+        label: Notícias
+        type: object
+        list: true
+        fields:
+          - { name: data, label: "Data (ex.: Novembro de 2026)", type: string }
+          - { name: titulo, label: Título, type: string }
+          - { name: texto, label: Texto, type: text }
+          - { name: imagem, label: Foto, type: image }
+
+  - name: geral
+    label: "⚙️ Informações gerais"
+    type: file
+    path: conteudo/geral.json
+    fields:
+      - { name: nome, label: Nome da igreja, type: string }
+      - { name: cidade, label: Cidade, type: string }
+      - { name: endereco, label: Endereço, type: string }
+      - name: horarios
+        label: Horários dos cultos (etiquetas do topo)
+        type: object
+        list: true
+        fields:
+          - { name: texto, label: Texto, type: string }
+      - { name: boas_vindas_titulo, label: Título de boas-vindas, type: string }
+      - { name: boas_vindas_destaque, label: Frase em dourado, type: string }
+      - { name: boas_vindas_texto, label: Texto de boas-vindas, type: string }
+      - { name: link_whatsapp, label: Link do grupo de avisos no WhatsApp, type: string }
+      - { name: instagram, label: "Instagram (sem o @)", type: string }
+      - { name: link_dizimo, label: Link de dízimos e ofertas (7me), type: string }
+      - { name: link_fotos, label: Link da pasta de fotos, type: string }
+      - { name: aviso, label: "Aviso no topo (deixe vazio para esconder)", type: text }

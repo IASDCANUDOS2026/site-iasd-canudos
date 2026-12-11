@@ -1,0 +1,36 @@
+{
+  "fixos": [
+    {
+      "dia": "Sábado",
+      "texto": "Culto de adoração às 8h45"
+    },
+    {
+      "dia": "Domingo",
+      "texto": "Culto evangelístico às 19h30"
+    },
+    {
+      "dia": "Quarta",
+      "texto": "Culto de oração às 19h30"
+    }
+  ],
+  "eventos": [
+    {
+      "data": "2026-12-11",
+      "data_fim": "",
+      "titulo": "Culto de consagração da Missão Calebe",
+      "detalhes": "19h30"
+    },
+    {
+      "data": "2026-12-12",
+      "data_fim": "2026-12-14",
+      "titulo": "Planejamento 2027",
+      "detalhes": "Com a liderança e o Pr. Marcelo"
+    },
+    {
+      "data": "2027-02-05",
+      "data_fim": "2027-02-08",
+      "titulo": "Acamp de Verão 2027: Reconectados",
+      "detalhes": "Summer Park, Dois Irmãos"
+    }
+  ]
+}

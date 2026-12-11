@@ -1,0 +1,25 @@
+{
+  "pregadores": [
+    {
+      "dia": "Domingo, 29/11",
+      "nome": "Cantata de Natal",
+      "funcao": "Escola Adventista Canudos",
+      "horario": "18h e 19h30",
+      "foto": "imagens/cantata.png"
+    },
+    {
+      "dia": "Quarta, 02/12",
+      "nome": "Jair Pedroso",
+      "funcao": "Culto de oração",
+      "horario": "19h30",
+      "foto": "imagens/jair-pedroso.png"
+    },
+    {
+      "dia": "Sábado, 05/12",
+      "nome": "Thiago Batista",
+      "funcao": "Departamental de Educação",
+      "horario": "Culto de adoração • 8h45",
+      "foto": "imagens/thiago-batista.png"
+    }
+  ]
+}

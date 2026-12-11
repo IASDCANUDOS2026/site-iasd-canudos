@@ -1,0 +1,38 @@
+{
+  "o_que_e": "A ASA é o ministério da igreja que leva o amor de Jesus na prática para quem mais precisa no nosso bairro. Ela é feita por voluntários da própria igreja, que arrecadam, organizam e entregam ajuda a famílias em situação de vulnerabilidade, sem olhar religião, cor ou origem.\n\nEm grandes emergências, como enchentes, a ASA trabalha junto com a ADRA, a agência humanitária da Igreja Adventista.",
+  "areas": [
+    {
+      "etiqueta": "Assistência",
+      "titulo": "Alimentos e roupas",
+      "texto": "Cestas básicas, roupas, cobertores e itens de higiene para famílias cadastradas."
+    },
+    {
+      "etiqueta": "Emergências",
+      "titulo": "Apoio em catástrofes",
+      "texto": "Arrecadação e entrega de doações em enchentes e outras situações de calamidade."
+    },
+    {
+      "etiqueta": "Comunidade",
+      "titulo": "Campanhas e mutirões",
+      "texto": "Como o Mutirão de Natal, que envolve toda a igreja para ajudar quem precisa."
+    },
+    {
+      "etiqueta": "Cuidado",
+      "titulo": "Visitas e acolhimento",
+      "texto": "Visitas a famílias, doentes e idosos, com oração, escuta e encaminhamento."
+    }
+  ],
+  "beneficios": [
+    {
+      "texto": "Famílias do bairro recebem ajuda concreta e conhecem uma igreja que se importa."
+    },
+    {
+      "texto": "Você coloca a fé em prática e faz novas amizades servindo junto."
+    },
+    {
+      "texto": "A igreja fica preparada para agir rápido quando uma emergência acontece."
+    }
+  ],
+  "como_ajudar": "Você pode doar alimentos não perecíveis, roupas em bom estado e itens de higiene na igreja, ou contribuir com uma oferta.",
+  "dias_e_contato": "Dias de entrega das doações e contato da coordenação: a confirmar."
+}

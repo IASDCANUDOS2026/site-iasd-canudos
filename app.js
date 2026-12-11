@@ -1,0 +1,151 @@
+// Monta o site a partir dos arquivos da pasta "conteudo" (editados pelo painel).
+const TZ = 'America/Sao_Paulo', LAT = -29.6783, LNG = -51.1306;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const img = p => p ? esc(p.replace(/^\//, '')) : '';
+async function load(n) { try { const r = await fetch('conteudo/' + n + '.json', {cache: 'no-cache'}); return await r.json(); } catch (e) { return {}; } }
+
+const APPS = {
+  '7me': {android: 'https://play.google.com/store/apps/details?id=com.iatec.acms.me', ios: 'https://apps.apple.com/br/app/7me/id1344775660', web: null, webLabel: 'Dízimos e ofertas pelo navegador'},
+  'es': {android: 'https://play.google.com/store/apps/details?id=com.cryart.sabbathschool', ios: 'https://apps.apple.com/br/app/sabbath-school/id895272167', web: 'https://sabbath-school.adventech.io', webLabel: 'Ler a lição no computador'},
+  'egw': {android: 'https://play.google.com/store/search?q=EGW%20Writings&c=apps', ios: 'https://apps.apple.com/br/app/egw-writings-2/id994076136', web: 'https://egwwritings.org', webLabel: 'Ler no computador'}
+};
+
+// ---------- Pôr do sol (fórmula da NOAA) ----------
+function sunsetUTC(y, m, d) {
+  const r = Math.PI / 180;
+  const N = Math.floor(275 * m / 9) - Math.floor((m + 9) / 12) * (1 + Math.floor((y - 4 * Math.floor(y / 4) + 2) / 3)) + d - 30;
+  const lh = LNG / 15, t = N + ((18 - lh) / 24), M = 0.9856 * t - 3.289;
+  let L = (M + 1.916 * Math.sin(M * r) + 0.020 * Math.sin(2 * M * r) + 282.634 + 360) % 360;
+  let RA = (Math.atan(0.91764 * Math.tan(L * r)) / r + 360) % 360;
+  RA = (RA + Math.floor(L / 90) * 90 - Math.floor(RA / 90) * 90) / 15;
+  const sd = 0.39782 * Math.sin(L * r), cd = Math.cos(Math.asin(sd));
+  const H = Math.acos((Math.cos(90.833 * r) - sd * Math.sin(LAT * r)) / (cd * Math.cos(LAT * r))) / r / 15;
+  let UT = (H + RA - 0.06571 * t - 6.622 - lh) % 24; if (UT < 0) UT += 24;
+  return new Date(Date.UTC(y, m - 1, d) + UT * 3600e3);
+}
+const hm = dt => dt.toLocaleTimeString('pt-BR', {timeZone: TZ, hour: '2-digit', minute: '2-digit'}).replace(':', 'h');
+const dm = o => String(o.d).padStart(2, '0') + '/' + String(o.m).padStart(2, '0');
+function addDays(o, n) { const x = new Date(Date.UTC(o.y, o.m - 1, o.d + n)); return {y: x.getUTCFullYear(), m: x.getUTCMonth() + 1, d: x.getUTCDate()}; }
+const ss = o => sunsetUTC(o.y, o.m, o.d);
+function today() {
+  const p = new Intl.DateTimeFormat('en-CA', {timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short'}).formatToParts(new Date());
+  const g = k => p.find(x => x.type === k).value;
+  return {y: +g('year'), m: +g('month'), d: +g('day'), wd: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday'))};
+}
+function renderSun() {
+  const t = today(); let off = (5 - t.wd + 7) % 7; if (t.wd === 6) off = -1;
+  const fri = addDays(t, off), sat = addDays(fri, 1), f = ss(fri), s = ss(sat);
+  $('sunhero').innerHTML = `<div><small>🌅 Pôr do sol sexta ${dm(fri)} • início do sábado</small><b>${hm(f)}</b></div><div><small>🌙 Pôr do sol sábado ${dm(sat)} • fim do sábado</small><b>${hm(s)}</b></div>`;
+  $('sunbig').innerHTML = `<div class="card"><span class="tag">Sexta, ${dm(fri)} • abertura do sábado</span><b>${hm(f)}</b><p>Pôr do sol em Novo Hamburgo.</p></div><div class="card"><span class="tag">Sábado, ${dm(sat)} • encerramento do sábado</span><b>${hm(s)}</b><p>Pôr do sol em Novo Hamburgo.</p></div>`;
+  let rows = ''; for (let i = 1; i <= 8; i++) { const F = addDays(fri, 7 * i), S = addDays(F, 1); rows += `<tr><td>${dm(F)} e ${dm(S)}</td><td>${hm(ss(F))}</td><td>${hm(ss(S))}</td></tr>`; }
+  $('suntab').innerHTML = rows;
+}
+
+// ---------- Datas da agenda ----------
+const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const DIAS = ['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+function parseD(s) { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); return m ? {y: +m[1], m: +m[2], d: +m[3]} : null; }
+const key = o => o.y * 10000 + o.m * 100 + o.d;
+
+function renderAgenda(a) {
+  $('fixos').innerHTML = (a.fixos || []).map(f => `<div class="ag"><div class="d">${esc(f.dia)}<small>toda semana</small></div><div>${esc(f.texto)}</div></div>`).join('');
+  const t = today(), tk = key(t), up = [], past = [];
+  (a.eventos || []).map(e => ({...e, i: parseD(e.data), f: parseD(e.data_fim)})).filter(e => e.i)
+    .sort((x, y) => key(x.i) - key(y.i)).forEach(e => (key(e.f || e.i) >= tk ? up : past).push(e));
+  const row = e => {
+    const wd = DIAS[new Date(Date.UTC(e.i.y, e.i.m - 1, e.i.d)).getUTCDay()];
+    const d = e.f ? `${dm(e.i)} a ${dm(e.f)}` : dm(e.i);
+    return `<div class="ag"><div class="d">${d}<small>${e.f ? '' : wd}</small></div><div><b>${esc(e.titulo)}</b>${e.detalhes ? '<br><span class="hint">' + esc(e.detalhes) + '</span>' : ''}</div></div>`;
+  };
+  const group = list => { let out = '', cur = ''; list.forEach(e => { const g = MESES[e.i.m - 1] + ' de ' + e.i.y; if (g !== cur) { cur = g; out += `<div class="month">${g}</div>`; } out += row(e); }); return out; };
+  $('eventos').innerHTML = up.length ? group(up) : '<div class="empty">A agenda do ano vai aparecer aqui. 🗓️</div>';
+  if (past.length) { $('verpassados').hidden = false; $('passados').innerHTML = group(past.reverse()); $('verpassados').onclick = () => { $('passados').hidden = !$('passados').hidden; }; }
+}
+
+function renderApps(g) {
+  APPS['7me'].web = g.link_dizimo;
+  const ua = navigator.userAgent || '';
+  const dev = /Android/i.test(ua) ? 'android' : (/iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : 'desktop';
+  const a = (href, label, cls) => `<a class="btn${cls ? ' ' + cls : ''}" href="${esc(href)}" target="_blank" rel="noopener">${label}</a>`;
+  document.querySelectorAll('[data-app]').forEach(box => {
+    const A = APPS[box.dataset.app];
+    box.innerHTML = dev === 'android' ? a(A.android, 'Abrir ou baixar', 'primary') + a(A.ios, 'Tenho iPhone')
+      : dev === 'ios' ? a(A.ios, 'Abrir ou baixar', 'primary') + a(A.android, 'Tenho Android')
+      : (A.web ? a(A.web, A.webLabel, 'primary') : '') + a(A.android, 'Google Play') + a(A.ios, 'App Store');
+  });
+  if (dev === 'desktop') $('devmsg').textContent = 'No computador, use a versão para navegador ou baixe o app pelo celular nas lojas.';
+}
+
+const iniciais = n => (n || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+
+function renderClube(c, cls, logo, nome) {
+  if (!c) return '';
+  return `<article class="club ${cls}"><div class="hd"><img class="em" src="${logo}" alt="Logo ${nome}"><div><span class="age">${esc(c.idade)}</span><h3>${nome}</h3></div></div>
+    <p>${esc(c.texto)}</p><ul>${(c.classes || []).map(k => `<li>${esc(k.nome)}</li>`).join('')}</ul>
+    <div class="info"><div><b>📍 Reuniões</b>${esc(c.reunioes)}</div><div><b>📝 Matrícula</b>${esc(c.matricula)}</div><div><b>📞 Diretoria</b>${esc(c.diretoria)}</div></div></article>`;
+}
+
+async function main() {
+  renderSun();
+  const [g, de, pr, ag, me, li, re, asa, cl, no] = await Promise.all(['geral','destaques','pregadores','agenda','meditacao','lideres','receitas','asa','clubes','noticias'].map(load));
+
+  // geral
+  $('brand').innerHTML = `${esc(g.nome || 'IASD Canudos')}<small>${esc(g.cidade || '')}</small>`;
+  $('hero-title').innerHTML = `${esc(g.boas_vindas_titulo)} <span>${esc(g.boas_vindas_destaque)}</span>`;
+  $('hero-text').textContent = g.boas_vindas_texto || '';
+  $('chips').innerHTML = (g.horarios || []).map(h => `<span class="chip">${esc(h.texto)}</span>`).join('');
+  $('wa').href = g.link_whatsapp || '#'; $('wa').hidden = !g.link_whatsapp;
+  $('dizimo').href = $('asa-oferta').href = g.link_dizimo || '#';
+  $('fotos').href = g.link_fotos || '#';
+  if (g.aviso) { $('aviso').textContent = g.aviso; $('aviso').hidden = false; }
+  $('rodape').innerHTML = `<span><b>${esc(g.nome)}</b> • ${esc(g.endereco)}</span>` +
+    (g.instagram ? `<span><a href="https://instagram.com/${esc(g.instagram)}" target="_blank" rel="noopener">Instagram @${esc(g.instagram)}</a></span>` : '') +
+    (g.link_whatsapp ? `<span><a href="${esc(g.link_whatsapp)}" target="_blank" rel="noopener">Grupo de avisos no WhatsApp</a></span>` : '') +
+    (g.link_dizimo ? `<span><a href="${esc(g.link_dizimo)}" target="_blank" rel="noopener">Dízimos e ofertas</a></span>` : '');
+
+  // destaques
+  $('dest-sub').textContent = de.subtitulo || '';
+  $('dest').innerHTML = (de.anuncios || []).map(a => `<article class="ann">${a.imagem ? `<div class="ph${a.arte_inteira ? ' contain' : ''}"><img src="${img(a.imagem)}" alt="${esc(a.titulo)}" loading="lazy"></div>` : ''}<div class="t">${a.quando ? `<span class="when">${esc(a.quando)}</span>` : ''}<h3>${esc(a.titulo)}</h3><p>${esc(a.texto)}</p>${(a.botoes || []).length ? `<div class="btns">${a.botoes.map((b, i) => `<a class="btn${i ? '' : ' primary'}" href="${esc(b.link)}" target="_blank" rel="noopener">${esc(b.texto)}</a>`).join('')}</div>` : ''}</div></article>`).join('') || '<div class="empty">Os destaques da semana vão aparecer aqui.</div>';
+
+  // pregadores
+  $('preg').innerHTML = (pr.pregadores || []).map(p => `<div class="pr">${p.foto ? `<img src="${img(p.foto)}" alt="Foto de ${esc(p.nome)}" loading="lazy">` : `<div class="leader"><div class="ini">${iniciais(p.nome)}</div></div>`}<span class="day">${esc(p.dia)}</span><h3>${esc(p.nome)}</h3><span class="role">${esc(p.funcao)}</span><span class="role">${esc(p.horario)}</span></div>`).join('');
+
+  renderAgenda(ag);
+
+  // meditação
+  $('medit').innerHTML = `<span class="tag">🙏 Meditação do pôr do sol${me.data ? ' • ' + esc(me.data) : ''}</span><h3>${esc(me.titulo)}</h3>${me.imagem ? `<img src="${img(me.imagem)}" alt="" style="border-radius:16px">` : ''}<p class="texto">${esc(me.texto)}</p>`;
+
+  renderApps(g);
+
+  // líderes
+  $('lid-intro').textContent = li.introducao || '';
+  $('lideres').innerHTML = (li.lideres || []).map(l => `<div class="card leader">${l.foto ? `<img src="${img(l.foto)}" alt="Foto de ${esc(l.nome)}" loading="lazy">` : `<div class="ini">${iniciais(l.nome)}</div>`}<span class="dep">${esc(l.departamento)}</span><h3>${esc(l.nome)}</h3><span class="hint">${esc(l.funcao)}</span></div>`).join('') || '<div class="empty">As fotos dos líderes de cada departamento vão aparecer aqui. 📷</div>';
+
+  // receitas
+  $('receitas').innerHTML = (re.receitas || []).map(r => `<div class="card">${r.imagem ? `<img src="${img(r.imagem)}" alt="" style="border-radius:16px">` : ''}<span class="tag">${esc(r.categoria)}</span><h3>${esc(r.titulo)}</h3><p style="white-space:pre-line">${esc(r.texto)}</p></div>`).join('');
+
+  // ASA
+  $('asa-oque').textContent = asa.o_que_e || '';
+  $('asa-areas').innerHTML = (asa.areas || []).map(a => `<div class="card"><span class="tag">${esc(a.etiqueta)}</span><h3>${esc(a.titulo)}</h3><p>${esc(a.texto)}</p></div>`).join('');
+  $('asa-benef').innerHTML = (asa.beneficios || []).map(b => `<li>${esc(b.texto)}</li>`).join('');
+  $('asa-ajuda').textContent = asa.como_ajudar || '';
+  $('asa-contato').textContent = asa.dias_e_contato || '';
+
+  // clubes
+  $('clubes').innerHTML = renderClube(cl.desbravadores, 'dbv', 'imagens/logo-desbravadores.jpg', 'Clube de Desbravadores') + renderClube(cl.aventureiros, 'avt', 'imagens/logo-aventureiros.jpg', 'Clube de Aventureiros');
+
+  // notícias
+  $('noticias').innerHTML = (no.noticias || []).map(n => `<div class="card">${n.imagem ? `<img src="${img(n.imagem)}" alt="" style="border-radius:16px">` : ''}<span class="tag">${esc(n.data)}</span><h3>${esc(n.titulo)}</h3><p style="white-space:pre-line">${esc(n.texto)}</p></div>`).join('') || '<div class="empty">As notícias da igreja vão aparecer aqui. 📰</div>';
+}
+
+// ---------- Abas ----------
+const views = ['inicio','pregadores','agenda','pordosol','apps','lideres','receitas','asa','clubes','noticias','fotos'];
+function show() {
+  const h = location.hash.slice(1), v = views.includes(h) ? h : 'inicio';
+  views.forEach(n => { $('v-' + n).hidden = n !== v; });
+  document.querySelectorAll('nav.tabs a').forEach(l => { if (l.getAttribute('href') === '#' + v) { l.setAttribute('aria-current', 'page'); l.scrollIntoView({block: 'nearest', inline: 'nearest'}); } else l.removeAttribute('aria-current'); });
+}
+addEventListener('hashchange', () => { show(); scrollTo({top: document.querySelector('nav.tabs').offsetTop, behavior: 'smooth'}); });
+show();
+main();
