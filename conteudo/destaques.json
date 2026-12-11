@@ -3,17 +3,25 @@
   "anuncios": [
     {
       "titulo": "Programa especial com o Coral Jovem NH",
-      "quando": "Hoje • 8h45",
-      "texto": "No culto de adoração de hoje, teremos um programa especial com o Coral Jovem de Novo Hamburgo. Convide alguém para vir com você! Depois do culto, almoço junta-pratos com a liderança e, em seguida, a reunião de Planejamento 2027.",
+      "quando": "Sábado, 12/12 • 8h45",
+      "texto": "No culto de adoração deste sábado, teremos um programa especial com o Coral Jovem de Novo Hamburgo, que celebra 30 anos. Convide alguém para vir com você! Depois do culto, almoço junta-pratos com a liderança e, em seguida, a reunião de Planejamento 2027.",
       "imagem": "imagens/coral-jovem-nh.jpg",
       "arte_inteira": true,
       "botoes": []
     },
     {
       "titulo": "Encontros com Saúde: último do ano",
-      "quando": "Hoje • 15h",
+      "quando": "Sábado, 12/12 • 15h",
       "texto": "Com o Prof. Carlos Otávio, aqui na IASD Canudos. Tema: \"O 3º remédio de Deus e como curar muitas doenças com ele\".",
       "imagem": "imagens/encontros-com-saude-12-12.jpg",
+      "arte_inteira": true,
+      "botoes": []
+    },
+    {
+      "titulo": "Mutirão de Natal: última semana",
+      "quando": "Até sábado, 19/12",
+      "texto": "Última semana para doar alimentos! Ainda dá tempo de fazer o Natal de alguém mais feliz. Ainda faltam: feijão, açúcar, farinha de trigo, bolacha, molho de tomate, fubá e óleo de soja. As famílias atendidas virão ao Especial de Natal, no dia 19/12 à tarde, para receber a sua sacola.",
+      "imagem": "imagens/mutirao-natal.jpg",
       "arte_inteira": true,
       "botoes": []
     },
