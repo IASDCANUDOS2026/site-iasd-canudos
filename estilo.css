@@ -371,3 +371,13 @@ textarea.cx-in-t{border:2px solid #c9d2e0;border-radius:14px;padding:12px;font-s
 .medold summary span small{display:block;font-weight:500;color:var(--muted);font-size:13px}
 .medold p{padding:0 0 14px}
 .card.give7,.app.give7{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* celular: faixa azul de ponta a ponta no topo, como no computador */
+@media (max-width:999px){
+  header.top{background:var(--navy);padding-block:18px 0;position:relative;overflow:hidden;border-bottom:4px solid var(--gold)}
+  header.top::before{content:"";position:absolute;inset:0;background:radial-gradient(500px 360px at 90% 20%,rgba(31,92,171,.55),transparent 70%);pointer-events:none}
+  header.top .wrap{position:relative}
+  .brand{color:#fff}.brand small{color:#a9bad3}
+  .logo{background:rgba(255,255,255,.1)}
+  .hero{background:transparent;box-shadow:none;border-radius:0;margin-top:6px;padding:22px 0 34px;overflow:visible}
+  .hero .predio{right:-60px;bottom:-34px;width:min(520px,110%);opacity:.12}
+}
