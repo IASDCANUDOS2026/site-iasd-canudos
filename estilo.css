@@ -2,7 +2,7 @@
 :root{
   --navy:#00234c; --gold:#f2b94b; --gold-deep:#c29e6d; --coral:#ff7a59; --sky:#8fd3ff; --mint:#7ddcb5; --lilac:#b9a7ff;
   --bg:#fff8ec; --surface:#ffffff; --fg:#14284a; --muted:#5f6c80; --line:#f0e3cc;
-  --display:"Poppins",system-ui,sans-serif; --body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display:"Outfit",system-ui,sans-serif; --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --shadow:0 4px 0 rgba(20,40,74,.12);
 }
 *{box-sizing:border-box}
@@ -156,7 +156,7 @@ footer b{color:var(--fg)}
 
 
 /* ===== meio-termo (11/12): menos infantil ===== */
-body{background-image:none;background:#fbf7f0}
+body{background-image:none;background:#ffffff}
 h2{font-weight:700;letter-spacing:-.01em}
 h3{font-weight:600}
 .hero h1,.brand,.club h3{font-weight:700;letter-spacing:-.01em}
@@ -166,7 +166,7 @@ h3{font-weight:600}
 .sun div{border:1px solid rgba(242,185,75,.45)}
 .wa{box-shadow:none}
 .wa:active{transform:none}
-nav.tabs{border-bottom:1px solid var(--line);background:rgba(251,247,240,.96)}
+nav.tabs{border-bottom:1px solid var(--line);background:rgba(255,255,255,.96)}
 nav.tabs a{border:1px solid #d9dee7;box-shadow:none;font-weight:700}
 nav.tabs a[aria-current="page"]{background:var(--navy);color:#fff;border-color:var(--navy);transform:none;box-shadow:none}
 .sechead h2 .emo{transform:none}
@@ -193,3 +193,10 @@ table.sunt{border:1px solid #e6e0d4}
 footer .wrap{border-top:1px solid var(--line)}
 @media (prefers-reduced-motion:no-preference){.d-mega{animation:wig2 4s ease-in-out infinite}}
 @keyframes wig2{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(-6deg)}}
+body{font-size:16px}
+.card,.ann,.pr,.app,.ag{border-color:#e3e8ef}
+.ann .ph{border-bottom-color:#e3e8ef}
+table.sunt{border-color:#e3e8ef}
+nav.tabs{border-bottom-color:#e3e8ef}
+footer .wrap{border-top-color:#e3e8ef}
+.medit{background:#fdf6e6}
