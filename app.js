@@ -163,8 +163,9 @@ async function main() {
 
   // meditação
   const ant = (me.anteriores || []).filter(m => m.titulo || m.texto);
+  $('medant').hidden = false;
+  if (!ant.length) { $('medant-btn').textContent = '📚 Ver meditações anteriores'; $('medlist').innerHTML = '<div class="empty">As meditações das semanas anteriores vão ficar guardadas aqui. 🙏</div>'; $('medant-btn').onclick = () => { const o = $('medlist').hidden; $('medlist').hidden = !o; $('medant-btn').setAttribute('aria-expanded', String(o)); }; }
   if (ant.length) {
-    $('medant').hidden = false;
     $('medant-btn').textContent = `📚 Ver meditações anteriores (${ant.length})`;
     $('medlist').innerHTML = ant.map(m => `<details class="crenca medold"><summary><span>${esc(m.titulo)}${m.data ? `<small>${esc(m.data)}</small>` : ''}</span></summary>${m.imagem ? `<img src="${img(m.imagem)}" alt="" style="border-radius:14px;margin-bottom:10px">` : ''}<p style="white-space:pre-line">${esc(m.texto)}</p></details>`).join('');
     $('medant-btn').onclick = () => { const o = $('medlist').hidden; $('medlist').hidden = !o; $('medant-btn').setAttribute('aria-expanded', String(o)); $('medant-btn').textContent = o ? '📚 Esconder meditações anteriores' : `📚 Ver meditações anteriores (${ant.length})`; };
