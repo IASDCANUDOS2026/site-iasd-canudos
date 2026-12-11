@@ -205,3 +205,41 @@ footer .wrap{border-top-color:#e3e8ef}
 @media (min-width:700px){.mapcard .map{aspect-ratio:16/8}}
 .mapcard iframe{width:100%;height:100%;border:0;display:block}
 .mapcard .t{padding:18px 20px 22px;display:grid;gap:8px}
+
+/* Canudos em destaque (logo do boletim) */
+.mast{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:end;gap:8px;border-bottom:3px solid var(--navy);padding-bottom:4px}
+.mast-t{display:grid;padding-bottom:10px}
+.mast-t b{font-family:"Bebas Neue",var(--display);font-weight:400;line-height:.9;white-space:nowrap;font-size:clamp(38px,9.4vw,92px);color:var(--navy);letter-spacing:.01em}
+.mast-t b+b{color:#c29e6d}
+.mast-t small{margin-top:10px;font-size:11px;font-weight:700;letter-spacing:.14em;white-space:nowrap;text-transform:uppercase;color:var(--navy)}
+.mast img{width:100%;height:auto;display:block}
+/* botão Muito prazer */
+.conexao{all:unset;cursor:pointer;display:grid;gap:4px;padding:22px 24px;border-radius:20px;color:#fff;position:relative;overflow:hidden;
+  background:linear-gradient(120deg,#00234c 0%,#123d7a 60%,#1f5cab 100%);box-shadow:0 10px 30px rgba(0,35,76,.2)}
+.conexao .c1{font-family:"Dancing Script",cursive;font-size:clamp(40px,9vw,60px);line-height:1;font-weight:700}
+.conexao .c2{font-size:clamp(17px,3.6vw,21px);font-weight:600}
+.conexao .c1{color:#f2d19a}
+.conexao .c3{position:absolute;right:14px;top:12px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;opacity:.75;font-weight:700}
+.conexao:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+/* formulário passo a passo */
+.cx{position:fixed;inset:0;z-index:50;background:#fff;overflow:auto;display:grid;place-items:center;padding:60px 20px 40px}
+.cx-bar{position:fixed;left:0;right:0;top:0;height:5px;background:#eef1f6}
+.cx-bar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.cx-x{all:unset;cursor:pointer;position:fixed;right:16px;top:14px;font-size:22px;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;color:var(--navy)}
+.cx-in{width:min(560px,100%);display:grid;gap:14px}
+.cx-in h2{font-size:clamp(28px,6vw,38px)}
+.cx-n{font-size:13px;font-weight:700;color:#b07a1e;letter-spacing:.06em;text-transform:uppercase}
+.cx-h{color:var(--muted)}
+.cx-in-t{width:100%;font:inherit;font-size:20px;border:0;border-bottom:2px solid #c9d2e0;padding:10px 2px;background:transparent;color:var(--fg);outline:none}
+.cx-in-t:focus{border-color:var(--navy)}
+textarea.cx-in-t{border:2px solid #c9d2e0;border-radius:14px;padding:12px;font-size:17px;resize:vertical}
+.cx-ops{display:grid;gap:10px}
+.cx-op{display:flex;align-items:center;gap:12px;border:1px solid #d6dde8;border-radius:14px;padding:12px 14px;cursor:pointer;font-size:16px;background:#fff}
+.cx-op input{position:absolute;opacity:0;pointer-events:none}
+.cx-l{flex:none;width:26px;height:26px;border-radius:7px;border:1px solid #c9d2e0;display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--navy)}
+.cx-op:has(input:checked){border-color:var(--navy);background:#eef3fb}
+.cx-op:has(input:checked) .cx-l{background:var(--navy);color:#fff;border-color:var(--navy)}
+.cx-op:has(input:focus-visible){outline:3px solid var(--gold)}
+.cx-nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.cx-nav .btn{cursor:pointer;font:inherit;font-weight:700}
+.cx-err{color:#c0392b;font-weight:600}

@@ -7,7 +7,7 @@
 <meta name="description" content="Igreja Adventista do Sétimo Dia de Canudos, Novo Hamburgo: destaques da semana, agenda, pregadores e muito mais.">
 <link rel="icon" href="imagens/logo-iasd.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Dancing+Script:wght@700&family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
@@ -32,6 +32,11 @@
 <p class="card" id="aviso" hidden></p>
 
 <section class="view" id="v-inicio">
+  <div class="mast" aria-label="Canudos em destaque">
+    <div class="mast-t"><b>Canudos</b><b>em destaque</b><small>Boletim informativo</small></div>
+    <img src="imagens/predio-canudos.webp" alt="Desenho da Igreja Adventista de Canudos" width="800" height="624">
+  </div>
+  <button class="conexao" id="conexao-btn" type="button" hidden><span class="c1" id="conexao-tit">Muito prazer!</span><span class="c2" id="conexao-cha">Primeira vez conosco? Clique aqui</span><span class="c3">Cartão de conexão</span></button>
   <div class="sechead"><h2><span class="emo">📣</span><u>Destaques</u> da semana</h2><p class="lead" id="dest-sub"></p></div>
   <div class="grid" id="dest"></div>
 </section>
@@ -112,6 +117,18 @@
 </main>
 
 <footer><div class="wrap" id="rodape"></div></footer>
+<div class="cx" id="cx" hidden role="dialog" aria-modal="true" aria-labelledby="cx-q">
+  <div class="cx-bar"><i id="cx-prog"></i></div>
+  <button class="cx-x" id="cx-x" type="button" aria-label="Fechar">✕</button>
+  <form class="cx-in" id="cx-form" novalidate>
+    <span class="cx-n" id="cx-n"></span>
+    <h2 id="cx-q"></h2>
+    <p class="cx-h" id="cx-h"></p>
+    <div id="cx-a"></div>
+    <p class="cx-err" id="cx-err" hidden></p>
+    <div class="cx-nav"><button class="btn primary" id="cx-ok" type="submit">Continuar →</button><button class="btn" id="cx-back" type="button">Voltar</button></div>
+  </form>
+</div>
 <script src="app.js"></script>
 </body>
 </html>

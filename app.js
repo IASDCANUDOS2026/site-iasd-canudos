@@ -88,7 +88,8 @@ function renderClube(c, cls, logo, nome) {
 
 async function main() {
   renderSun();
-  const [g, de, pr, ag, me, li, re, asa, cl, no] = await Promise.all(['geral','destaques','pregadores','agenda','meditacao','lideres','receitas','asa','clubes','noticias'].map(load));
+  const [g, de, pr, ag, me, li, re, asa, cl, no, cx] = await Promise.all(['geral','destaques','pregadores','agenda','meditacao','lideres','receitas','asa','clubes','noticias','conexao'].map(load));
+  setupConexao(cx, g);
 
   // geral
   $('brand').innerHTML = `${esc(g.nome || 'IASD Canudos')}<small>${esc(g.cidade || '')}</small>`;
@@ -145,6 +146,76 @@ async function main() {
 
   // notícias
   $('noticias').innerHTML = (no.noticias || []).map(n => `<div class="card">${n.imagem ? `<img src="${img(n.imagem)}" alt="" style="border-radius:16px">` : ''}<span class="tag">${esc(n.data)}</span><h3>${esc(n.titulo)}</h3><p style="white-space:pre-line">${esc(n.texto)}</p></div>`).join('') || '<div class="empty">As notícias da igreja vão aparecer aqui. 📰</div>';
+}
+
+// ---------- Cartão de conexão (visitantes) ----------
+// As respostas vão para um Formulário Google da igreja. As opções abaixo precisam ser
+// iguais, letra por letra, às opções do formulário.
+const CX = [
+  {k: 'nome', q: 'Muito prazer! Como podemos te chamar?', t: 'text', req: true, ph: 'Seu nome'},
+  {k: 'como_conheceu', q: 'Como você conheceu a nossa igreja?', t: 'radio', req: true, o: ['Convite de um amigo ou familiar', 'Instagram ou redes sociais', 'Passei em frente', 'Num evento da igreja', 'Outro']},
+  {k: 'whatsapp', q: 'Qual o seu WhatsApp?', h: 'Só para a gente poder falar com você. Não passamos para ninguém.', t: 'tel', ph: '(51) 9 0000-0000'},
+  {k: 'bairro', q: 'Em que bairro e cidade você mora?', t: 'text', ph: 'Ex.: Canudos, Novo Hamburgo'},
+  {k: 'estudo_biblico', q: 'Você já fez algum estudo bíblico?', t: 'radio', o: ['Sim', 'Não', 'Estou fazendo agora']},
+  {k: 'contato', q: 'Podemos manter contato com você?', t: 'radio', req: true, o: ['Sim, pode me chamar', 'Agora não, obrigado']},
+  {k: 'proximo_passo', q: 'Qual seria um bom próximo passo para você?', h: 'Escolha quantos quiser, ou nenhum. Sem pressa.', t: 'check', o: ['🙏 Gostaria que orassem por mim', '💬 Gostaria de conversar com o pastor', '👥 Gostaria de participar de um Pequeno Grupo', '📖 Gostaria de estudar a Bíblia', '🏠 Gostaria de receber uma visita']},
+  {k: 'oracao', q: 'Tem algum pedido de oração no seu coração?', h: 'Opcional. Vamos orar por você com carinho.', t: 'area', ph: 'Escreva aqui…'}
+];
+function setupConexao(cfg, g) {
+  const pronto = cfg.ativo && cfg.link_formulario_google;
+  const preview = /preview-conexao/.test(location.search);
+  if (!pronto && !preview) return;
+  $('conexao-tit').textContent = cfg.titulo || 'Muito prazer!';
+  $('conexao-cha').textContent = cfg.chamada || 'Primeira vez conosco? Clique aqui';
+  $('conexao-btn').hidden = false;
+  const ans = {}; let i = 0;
+  const box = $('cx'), form = $('cx-form');
+  function step() {
+    const s = CX[i];
+    $('cx-n').textContent = `${i + 1} de ${CX.length}`;
+    $('cx-prog').style.width = `${(i / CX.length) * 100}%`;
+    $('cx-q').textContent = s.q + (s.req ? ' *' : '');
+    $('cx-h').textContent = s.h || ''; $('cx-h').hidden = !s.h;
+    $('cx-err').hidden = true; $('cx-back').hidden = i === 0;
+    $('cx-ok').textContent = i === CX.length - 1 ? 'Enviar 💛' : 'Continuar →';
+    const v = ans[s.k];
+    if (s.t === 'radio' || s.t === 'check') {
+      const type = s.t === 'radio' ? 'radio' : 'checkbox';
+      $('cx-a').innerHTML = `<div class="cx-ops">${s.o.map((o, j) => `<label class="cx-op"><input type="${type}" name="op" value="${esc(o)}"${(Array.isArray(v) ? v.includes(o) : v === o) ? ' checked' : ''}><span class="cx-l">${String.fromCharCode(65 + j)}</span><span>${esc(o)}</span></label>`).join('')}</div>`;
+    } else if (s.t === 'area') {
+      $('cx-a').innerHTML = `<textarea class="cx-in-t" rows="4" placeholder="${esc(s.ph)}">${esc(v || '')}</textarea>`;
+    } else {
+      $('cx-a').innerHTML = `<input class="cx-in-t" type="${s.t === 'tel' ? 'tel' : 'text'}" placeholder="${esc(s.ph)}" value="${esc(v || '')}" ${s.t === 'tel' ? 'inputmode="tel" autocomplete="tel"' : s.k === 'nome' ? 'autocomplete="given-name"' : ''}>`;
+    }
+    const f = $('cx-a').querySelector('input,textarea'); if (f && s.t !== 'radio' && s.t !== 'check') f.focus();
+  }
+  function read() {
+    const s = CX[i];
+    if (s.t === 'radio') { const c = form.querySelector('input:checked'); return c ? c.value : ''; }
+    if (s.t === 'check') return [...form.querySelectorAll('input:checked')].map(c => c.value);
+    return form.querySelector('.cx-in-t').value.trim();
+  }
+  async function enviar() {
+    const ids = cfg.campos_google || {}, fd = new FormData();
+    CX.forEach(s => { const v = ans[s.k], id = ids[s.k]; if (!id || v == null || v === '') return; (Array.isArray(v) ? v : [v]).forEach(x => fd.append(id.startsWith('entry.') ? id : 'entry.' + id, x)); });
+    const url = cfg.link_formulario_google.replace(/\/viewform.*$/, '/formResponse');
+    if (pronto) { try { await fetch(url, {method: 'POST', mode: 'no-cors', body: fd}); } catch (e) {} }
+    const nome = (ans.nome || '').split(' ')[0];
+    $('cx-prog').style.width = '100%';
+    form.innerHTML = `<span class="cx-n">Pronto!</span><h2>Obrigado${nome ? ', ' + esc(nome) : ''}! 💛</h2><p class="cx-h">Ficamos muito felizes com a sua visita. ${ans.contato && ans.contato.startsWith('Sim') ? 'Alguém da nossa igreja vai falar com você em breve.' : 'Volte sempre: aqui é a sua casa também.'}</p>${g.link_whatsapp ? `<div class="cx-nav"><a class="btn primary" href="${esc(g.link_whatsapp)}" target="_blank" rel="noopener">Entrar no grupo de avisos</a></div>` : ''}`;
+  }
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const s = CX[i], v = read();
+    if (s.req && (!v || (Array.isArray(v) && !v.length))) { $('cx-err').textContent = 'Essa resposta é importante para nós. 🙂'; $('cx-err').hidden = false; return; }
+    ans[s.k] = v;
+    if (i < CX.length - 1) { i++; step(); } else enviar();
+  });
+  $('cx-back').addEventListener('click', () => { ans[CX[i].k] = read(); if (i > 0) { i--; step(); } });
+  const fechar = () => { box.hidden = true; document.body.style.overflow = ''; };
+  $('cx-x').addEventListener('click', fechar);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) fechar(); });
+  $('conexao-btn').addEventListener('click', () => { box.hidden = false; document.body.style.overflow = 'hidden'; step(); });
 }
 
 // ---------- Abas ----------
