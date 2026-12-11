@@ -60,7 +60,41 @@ function renderAgenda(a) {
   };
   const group = list => { let out = '', cur = ''; list.forEach(e => { const g = MESES[e.i.m - 1] + ' de ' + e.i.y; if (g !== cur) { cur = g; out += `<div class="month">${g}</div>`; } out += row(e); }); return out; };
   $('eventos').innerHTML = up.length ? group(up) : '<div class="empty">A agenda do ano vai aparecer aqui. 🗓️</div>';
+  renderCal(a);
   if (past.length) { $('verpassados').hidden = false; $('passados').innerHTML = group(past.reverse()); $('verpassados').onclick = () => { $('passados').hidden = !$('passados').hidden; }; }
+}
+
+// ---------- Calendário (clique no dia para ver a programação) ----------
+function renderCal(a) {
+  const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const WD = ['domingo','segunda','terca','quarta','quinta','sexta','sabado'];
+  const fixos = (a.fixos || []).map(f => ({wd: WD.findIndex(w => norm(f.dia).startsWith(w.slice(0, 3))), texto: f.texto})).filter(f => f.wd >= 0);
+  const evs = (a.eventos || []).map(e => ({...e, i: parseD(e.data), f: parseD(e.data_fim)})).filter(e => e.i);
+  const on = (y, m, d) => { const k = y * 10000 + m * 100 + d; return evs.filter(e => k >= key(e.i) && k <= key(e.f || e.i)); };
+  const t = today(); let vy = t.y, vm = t.m, sel = {...t};
+  function selInfo() {
+    const wd = new Date(Date.UTC(sel.y, sel.m - 1, sel.d)).getUTCDay();
+    const list = on(sel.y, sel.m, sel.d), fx = fixos.filter(f => f.wd === wd);
+    const tit = `${DIAS[wd]}, ${sel.d} de ${MESES[sel.m - 1]}`;
+    const items = list.map(e => `<li><b>${esc(e.titulo)}</b>${e.detalhes ? `<span>${esc(e.detalhes)}</span>` : ''}</li>`).concat(fx.map(f => `<li class="fx">${esc(f.texto)}</li>`));
+    $('cal-sel').innerHTML = `<p class="cal-dt">${tit}</p>${items.length ? `<ul>${items.join('')}</ul>` : '<p class="hint">Nenhuma programação neste dia.</p>'}`;
+  }
+  function draw() {
+    $('cal-mes').textContent = `${MESES[vm - 1]} ${vy}`;
+    const first = new Date(Date.UTC(vy, vm - 1, 1)).getUTCDay(), n = new Date(Date.UTC(vy, vm, 0)).getUTCDate();
+    let html = '<span></span>'.repeat(first);
+    for (let d = 1; d <= n; d++) {
+      const wd = (first + d - 1) % 7, has = on(vy, vm, d).length, fx = fixos.some(f => f.wd === wd);
+      const cls = ['cal-d', has ? 'ev' : '', fx && !has ? 'fx' : '', (vy === t.y && vm === t.m && d === t.d) ? 'hoje' : '', (vy === sel.y && vm === sel.m && d === sel.d) ? 'sel' : ''].filter(Boolean).join(' ');
+      html += `<button type="button" class="${cls}" data-d="${d}" aria-label="${d} de ${MESES[vm - 1]}${has ? ', com evento' : ''}">${d}</button>`;
+    }
+    $('cal-dias').innerHTML = html;
+    selInfo();
+  }
+  $('cal-dias').onclick = e => { const b = e.target.closest('button[data-d]'); if (!b) return; sel = {y: vy, m: vm, d: +b.dataset.d}; draw(); };
+  $('cal-prev').onclick = () => { vm--; if (vm < 1) { vm = 12; vy--; } draw(); };
+  $('cal-next').onclick = () => { vm++; if (vm > 12) { vm = 1; vy++; } draw(); };
+  draw();
 }
 
 function renderApps(g) {

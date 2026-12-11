@@ -337,3 +337,30 @@ textarea.cx-in-t{border:2px solid #c9d2e0;border-radius:14px;padding:12px;font-s
 .galeria p{color:#d8e2f2;max-width:48ch}
 .galeria .btn{justify-self:start}
 .indicado{background:#eef7ee;border-radius:12px;padding:8px 12px;font-size:15px;color:#1d5b2c}
+
+/* calendário da agenda */
+.agwrap{display:grid;gap:22px;align-items:start}
+@media (min-width:900px){.agwrap{grid-template-columns:minmax(0,1fr) 340px}.cal{order:2;position:sticky;top:120px}.aglist{order:1}}
+.aglist{display:grid;gap:10px}
+.cal{background:#fff;border:1px solid #e3e8ef;border-radius:20px;padding:16px;box-shadow:0 6px 20px rgba(0,35,76,.06)}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.cal-h b{font-family:var(--display);font-size:18px;text-transform:capitalize;color:var(--navy)}
+.cal-nav{all:unset;cursor:pointer;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:22px;color:var(--navy)}
+.cal-nav:hover,.cal-nav:focus-visible{background:#eef3fb}
+.cal-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.cal-w span{font-size:12px;font-weight:700;color:var(--muted);padding:4px 0}
+.cal-d{all:unset;cursor:pointer;aspect-ratio:1;display:grid;place-items:center;border-radius:12px;font-size:14px;font-weight:600;color:var(--fg);position:relative;font-variant-numeric:tabular-nums}
+.cal-d:hover{background:#f1f4f9}
+.cal-d:focus-visible{outline:2px solid var(--gold)}
+.cal-d.fx::after,.cal-d.ev::after{content:"";position:absolute;bottom:5px;width:5px;height:5px;border-radius:50%;background:#b9c4d6}
+.cal-d.ev::after{background:var(--gold);width:7px;height:7px}
+.cal-d.hoje{box-shadow:inset 0 0 0 2px var(--navy)}
+.cal-d.sel{background:var(--navy);color:#fff}
+.cal-sel{margin-top:12px;border-top:1px solid #edf0f5;padding-top:12px;display:grid;gap:6px}
+.cal-dt{font-weight:700;color:var(--navy)}
+.cal-dt::first-letter{text-transform:uppercase}
+.cal-sel ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.cal-sel li{background:#fdf6e6;border-radius:12px;padding:8px 12px;font-size:15px}
+.cal-sel li span{display:block;color:var(--muted);font-size:14px}
+.cal-sel li.fx{background:#eef3fb}
+@media (max-width:899px){.cal{max-width:400px;width:100%;justify-self:center}.cal-d{aspect-ratio:auto;height:40px}}
