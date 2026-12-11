@@ -46,5 +46,18 @@
     "reunioes": "Dia e horário a confirmar",
     "matricula": "Período, valor, documentos, uniforme e seguro a confirmar",
     "diretoria": "Nome e WhatsApp a confirmar"
+  },
+  "inscricao": {
+    "ativo": false,
+    "link_formulario_google": "",
+    "campos_google": {
+      "clube": "",
+      "nome": "",
+      "idade": "",
+      "responsavel": "",
+      "whatsapp": "",
+      "igreja": "",
+      "duvida": ""
+    }
   }
 }

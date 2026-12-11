@@ -155,12 +155,13 @@ function renderClube(c, cls, logo, nome) {
   if (!c) return '';
   return `<article class="club ${cls}"><div class="hd"><img class="em" src="${logo}" alt="Logo ${nome}"><div><span class="age">${esc(c.idade)}</span><h3>${nome}</h3></div></div>
     <p>${esc(c.texto)}</p><ul>${(c.classes || []).map(k => `<li>${esc(k.nome)}</li>`).join('')}</ul>
-    <div class="info"><div><b>📍 Reuniões</b>${esc(c.reunioes)}</div><div><b>📝 Matrícula</b>${esc(c.matricula)}</div><div><b>📞 Diretoria</b>${esc(c.diretoria)}</div></div></article>`;
+    <div class="info"><div><b>📍 Reuniões</b>${esc(c.reunioes)}</div><div><b>📝 Matrícula</b>${esc(c.matricula)}</div></div><button type="button" class="btn primary club-cta" data-i="${cls === 'dbv' ? 0 : 1}" hidden>${cls === 'dbv' ? '⛺ Quero ser Desbravador' : '🌟 Quero ser Aventureiro'}</button></article>`;
 }
 
 async function main() {
   renderSun();
   const [g, de, pr, ag, me, li, re, asa, cl, no, cx, cr] = await Promise.all(['geral','destaques','pregadores','agenda','meditacao','lideres','receitas','asa','clubes','noticias','conexao','crencas'].map(load));
+  setupFormularios();
   setupConexao(cx, g);
   $('cremos-intro').textContent = cr.introducao || '';
   $('cremos-livro').textContent = cr.livro || '';
@@ -222,6 +223,7 @@ async function main() {
 
   // clubes
   $('clubes').innerHTML = renderClube(cl.desbravadores, 'dbv', 'imagens/logo-desbravadores.jpg', 'Clube de Desbravadores') + renderClube(cl.aventureiros, 'avt', 'imagens/logo-aventureiros.jpg', 'Clube de Aventureiros');
+  setupClubes(cl);
 
   // notícias
   $('noticias').innerHTML = (no.noticias || []).map(n => `<div class="card">${n.imagem ? `<img src="${img(n.imagem)}" alt="" style="border-radius:16px">` : ''}<span class="tag">${esc(n.data)}</span><h3>${esc(n.titulo)}</h3><p style="white-space:pre-line">${esc(n.texto)}</p></div>`).join('') || '<div class="empty">As notícias da igreja vão aparecer aqui. 📰</div>';
@@ -240,23 +242,30 @@ const CX = [
   {k: 'proximo_passo', q: 'Qual seria um bom próximo passo para você?', h: 'Escolha quantos quiser, ou nenhum. Sem pressa.', t: 'check', o: ['🙏 Gostaria que orassem por mim', '💬 Gostaria de conversar com o pastor', '👥 Gostaria de participar de um Pequeno Grupo', '📖 Gostaria de estudar a Bíblia', '🏠 Gostaria de receber uma visita']},
   {k: 'oracao', q: 'Tem algum pedido de oração no seu coração?', h: 'Opcional. Vamos orar por você com carinho.', t: 'area', ph: 'Escreva aqui…'}
 ];
-function setupConexao(cfg, g) {
-  const pronto = cfg.ativo && cfg.link_formulario_google;
-  const preview = cfg.mostrar_previa || /preview-conexao/.test(location.search);
-  if (!pronto && !preview) return;
-  $('conexao-tit').textContent = cfg.titulo || 'Muito prazer!';
-  $('conexao-cha').textContent = cfg.chamada || 'Primeira vez conosco? Clique aqui';
-  $('conexao-btn').hidden = false;
-  const ans = {}; let i = 0;
-  const box = $('cx'), form = $('cx-form');
+const CLUBES_OP = ['Clube de Desbravadores (10 a 15 anos)', 'Clube de Aventureiros (6 a 9 anos)'];
+const CLUBE = [
+  {k: 'clube', q: 'Em qual clube você quer participar?', t: 'radio', req: true, o: CLUBES_OP},
+  {k: 'nome', q: 'Qual o nome da criança ou do adolescente?', t: 'text', req: true, ph: 'Nome completo'},
+  {k: 'idade', q: 'Quantos anos ele ou ela tem?', t: 'text', req: true, ph: 'Ex.: 11 anos'},
+  {k: 'responsavel', q: 'Qual o nome do pai, da mãe ou do responsável?', t: 'text', req: true, ph: 'Nome do responsável'},
+  {k: 'whatsapp', q: 'Qual o WhatsApp do responsável?', h: 'Só a diretoria do clube vai usar, para falar sobre a matrícula.', t: 'tel', req: true, ph: '(51) 9 0000-0000'},
+  {k: 'igreja', q: 'A família já frequenta a nossa igreja?', t: 'radio', o: ['Sim, somos membros', 'Frequentamos, mas não somos membros', 'Ainda não']},
+  {k: 'duvida', q: 'Tem alguma dúvida sobre o clube?', h: 'Opcional. A diretoria responde quando entrar em contato.', t: 'area', ph: 'Escreva aqui…'}
+];
+
+// Motor dos formulários passo a passo (Muito prazer e clubes), que usam a mesma janela.
+let cxAbrir = null;
+function setupFormularios() {
+  const box = $('cx'), form = $('cx-form'), base = form.innerHTML;
+  let fl = null, ans = {}, i = 0;
   function step() {
-    const s = CX[i];
-    $('cx-n').textContent = `${i + 1} de ${CX.length}`;
-    $('cx-prog').style.width = `${(i / CX.length) * 100}%`;
+    const S = fl.steps, s = S[i];
+    $('cx-n').textContent = `${i + 1} de ${S.length}`;
+    $('cx-prog').style.width = `${(i / S.length) * 100}%`;
     $('cx-q').textContent = s.q + (s.req ? ' *' : '');
     $('cx-h').textContent = s.h || ''; $('cx-h').hidden = !s.h;
     $('cx-err').hidden = true; $('cx-back').hidden = i === 0;
-    $('cx-ok').textContent = i === CX.length - 1 ? 'Enviar 💛' : 'Continuar →';
+    $('cx-ok').textContent = i === S.length - 1 ? 'Enviar 💛' : 'Continuar →';
     const v = ans[s.k];
     if (s.t === 'radio' || s.t === 'check') {
       const type = s.t === 'radio' ? 'radio' : 'checkbox';
@@ -264,37 +273,64 @@ function setupConexao(cfg, g) {
     } else if (s.t === 'area') {
       $('cx-a').innerHTML = `<textarea class="cx-in-t" rows="4" placeholder="${esc(s.ph)}">${esc(v || '')}</textarea>`;
     } else {
-      $('cx-a').innerHTML = `<input class="cx-in-t" type="${s.t === 'tel' ? 'tel' : 'text'}" placeholder="${esc(s.ph)}" value="${esc(v || '')}" ${s.t === 'tel' ? 'inputmode="tel" autocomplete="tel"' : s.k === 'nome' ? 'autocomplete="given-name"' : ''}>`;
+      $('cx-a').innerHTML = `<input class="cx-in-t" type="${s.t === 'tel' ? 'tel' : 'text'}" placeholder="${esc(s.ph)}" value="${esc(v || '')}" ${s.t === 'tel' ? 'inputmode="tel" autocomplete="tel"' : ''}>`;
     }
     const f = $('cx-a').querySelector('input,textarea'); if (f && s.t !== 'radio' && s.t !== 'check') f.focus();
   }
   function read() {
-    const s = CX[i];
+    const s = fl.steps[i];
     if (s.t === 'radio') { const c = form.querySelector('input:checked'); return c ? c.value : ''; }
     if (s.t === 'check') return [...form.querySelectorAll('input:checked')].map(c => c.value);
     return form.querySelector('.cx-in-t').value.trim();
   }
   async function enviar() {
-    const ids = cfg.campos_google || {}, fd = new FormData();
-    CX.forEach(s => { const v = ans[s.k], id = ids[s.k]; if (!id || v == null || v === '') return; (Array.isArray(v) ? v : [v]).forEach(x => fd.append(id.startsWith('entry.') ? id : 'entry.' + id, x)); });
-    const url = cfg.link_formulario_google.replace(/\/viewform.*$/, '/formResponse');
-    if (pronto) { try { await fetch(url, {method: 'POST', mode: 'no-cors', body: fd}); } catch (e) {} }
-    const nome = (ans.nome || '').split(' ')[0];
+    const cfg = fl.cfg, ids = cfg.campos_google || {}, fd = new FormData();
+    fl.steps.forEach(s => { const v = ans[s.k], id = ids[s.k]; if (!id || v == null || v === '') return; (Array.isArray(v) ? v : [v]).forEach(x => fd.append(id.startsWith('entry.') ? id : 'entry.' + id, x)); });
+    if (fl.pronto) { try { await fetch(cfg.link_formulario_google.replace(/\/viewform.*$/, '/formResponse'), {method: 'POST', mode: 'no-cors', body: fd}); } catch (e) {} }
     $('cx-prog').style.width = '100%';
-    form.innerHTML = `<span class="cx-n">Pronto!</span><h2>Obrigado${nome ? ', ' + esc(nome) : ''}! 💛</h2><p class="cx-h">Ficamos muito felizes com a sua visita. ${ans.contato && ans.contato.startsWith('Sim') ? 'Alguém da nossa igreja vai falar com você em breve.' : 'Volte sempre: aqui é a sua casa também.'}</p>${g.link_whatsapp ? `<div class="cx-nav"><a class="btn primary" href="${esc(g.link_whatsapp)}" target="_blank" rel="noopener">Entrar no grupo de avisos</a></div>` : ''}`;
+    form.innerHTML = fl.obrigado(ans);
   }
   form.addEventListener('submit', e => {
     e.preventDefault();
-    const s = CX[i], v = read();
+    const s = fl.steps[i], v = read();
     if (s.req && (!v || (Array.isArray(v) && !v.length))) { $('cx-err').textContent = 'Essa resposta é importante para nós. 🙂'; $('cx-err').hidden = false; return; }
     ans[s.k] = v;
-    if (i < CX.length - 1) { i++; step(); } else enviar();
+    if (i < fl.steps.length - 1) { i++; step(); } else enviar();
   });
-  $('cx-back').addEventListener('click', () => { ans[CX[i].k] = read(); if (i > 0) { i--; step(); } });
+  form.addEventListener('click', e => { if (e.target.id === 'cx-back') { ans[fl.steps[i].k] = read(); if (i > 0) { i--; step(); } } });
   const fechar = () => { box.hidden = true; document.body.style.overflow = ''; };
   $('cx-x').addEventListener('click', fechar);
   addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) fechar(); });
-  $('conexao-btn').addEventListener('click', () => { box.hidden = false; document.body.style.overflow = 'hidden'; step(); });
+  cxAbrir = (flow, inicial) => {
+    if (fl !== flow || form.querySelector('#cx-q') == null) { ans = {...(inicial || {})}; i = 0; }
+    fl = flow; form.innerHTML = base; box.hidden = false; document.body.style.overflow = 'hidden'; step();
+  };
+}
+
+function setupConexao(cfg, g) {
+  const pronto = cfg.ativo && cfg.link_formulario_google;
+  const preview = cfg.mostrar_previa || /preview-conexao/.test(location.search);
+  if (!pronto && !preview) return;
+  $('conexao-tit').textContent = cfg.titulo || 'Muito prazer!';
+  $('conexao-cha').textContent = cfg.chamada || 'Primeira vez conosco? Clique aqui';
+  $('conexao-btn').hidden = false;
+  const flow = {steps: CX, cfg, pronto, obrigado: ans => {
+    const nome = (ans.nome || '').split(' ')[0];
+    return `<span class="cx-n">Pronto!</span><h2>Obrigado${nome ? ', ' + esc(nome) : ''}! 💛</h2><p class="cx-h">Ficamos muito felizes com a sua visita. ${ans.contato && ans.contato.startsWith('Sim') ? 'Alguém da nossa igreja vai falar com você em breve.' : 'Volte sempre: aqui é a sua casa também.'}</p>${g.link_whatsapp ? `<div class="cx-nav"><a class="btn primary" href="${esc(g.link_whatsapp)}" target="_blank" rel="noopener">Entrar no grupo de avisos</a></div>` : ''}`;
+  }};
+  $('conexao-btn').addEventListener('click', () => cxAbrir(flow));
+}
+
+function setupClubes(cl) {
+  const cfg = cl.inscricao || {};
+  const pronto = cfg.ativo && cfg.link_formulario_google;
+  const preview = cfg.mostrar_previa || /preview-conexao/.test(location.search);
+  if (!pronto && !preview) return;
+  const flow = {steps: CLUBE, cfg, pronto, obrigado: ans => {
+    const nome = (ans.nome || '').split(' ')[0], clube = (ans.clube || '').split(' (')[0];
+    return `<span class="cx-n">Inscrição enviada!</span><h2>Que alegria${nome ? ' ter ' + esc(nome) : ''} com a gente! ⛺</h2><p class="cx-h">A diretoria do ${esc(clube || 'clube')} vai chamar no WhatsApp do responsável para combinar a matrícula.</p>`;
+  }};
+  document.querySelectorAll('.club-cta').forEach(b => { b.hidden = false; b.addEventListener('click', () => cxAbrir(flow, {clube: CLUBES_OP[+b.dataset.i]})); });
 }
 
 // ---------- Abas ----------

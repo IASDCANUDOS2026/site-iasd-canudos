@@ -400,4 +400,5 @@ textarea.cx-in-t{border:2px solid #c9d2e0;border-radius:14px;padding:12px;font-s
 .brand small{margin-top:4px}
 .cx-priv{font-size:13px;color:var(--muted);margin:18px 0 0;line-height:1.45}
 
-.hero h1 span{display:block;font-family:"Libre Baskerville",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0;font-size:.74em;line-height:1.2;margin-top:.18em}
+.hero h1{font-weight:800}
+.hero h1 span{font-weight:300;letter-spacing:-.005em}

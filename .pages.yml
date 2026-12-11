@@ -161,7 +161,7 @@ content:
               - { name: nome, label: Nome, type: string }
           - { name: reunioes, label: "Reuniões (dia, horário, local)", type: text }
           - { name: matricula, label: "Matrícula (período, valor, documentos)", type: text }
-          - { name: diretoria, label: "Diretoria e contato", type: text }
+          - { name: diretoria, label: "Diretoria (anotação interna, não aparece no site)", type: text }
       - name: aventureiros
         label: Aventureiros
         type: object
@@ -176,7 +176,7 @@ content:
               - { name: nome, label: Nome, type: string }
           - { name: reunioes, label: "Reuniões (dia, horário, local)", type: text }
           - { name: matricula, label: "Matrícula (período, valor, documentos)", type: text }
-          - { name: diretoria, label: "Diretoria e contato", type: text }
+          - { name: diretoria, label: "Diretoria (anotação interna, não aparece no site)", type: text }
 
   - name: noticias
     label: "📰 Notícias"
