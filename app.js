@@ -103,12 +103,12 @@ async function main() {
   $('wa').href = g.link_whatsapp || '#'; $('wa').hidden = !g.link_whatsapp;
   $('dizimo').href = $('asa-oferta').href = g.link_dizimo || '#';
   $('fotos').href = g.link_fotos || '#';
-  const q = encodeURIComponent(g.endereco_mapa || g.endereco || '');
+  const q = encodeURIComponent(g.busca_mapa || g.endereco_mapa || g.endereco || '');
   $('chegar-txt').textContent = g.como_chegar || '';
   $('chegar-end').textContent = g.endereco_mapa || g.endereco || '';
   $('chegar-hor').textContent = (g.horarios || []).map(h => h.texto).join('  |  ');
   $('mapa').src = `https://maps.google.com/maps?q=${q}&z=16&output=embed`;
-  $('gmaps').href = `https://www.google.com/maps/search/?api=1&query=${q}`;
+  $('gmaps').href = g.link_google_maps || `https://www.google.com/maps/search/?api=1&query=${q}`;
   $('waze').href = `https://waze.com/ul?q=${q}&navigate=yes`;
   $('uber').href = `https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[formatted_address]=${q}`;
   if (g.aviso) { $('aviso').textContent = g.aviso; $('aviso').hidden = false; }
