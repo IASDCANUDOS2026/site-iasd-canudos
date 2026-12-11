@@ -34,6 +34,19 @@
       "botoes": []
     },
     {
+      "titulo": "Retiro do Ministério do Homem 2027: Inabaláveis",
+      "quando": "Inscrições até 31/12",
+      "texto": "Homens, preparem-se para dias de comunhão, aprendizado e fortalecimento espiritual! De 18 a 20 de junho de 2027, no CATRE SC, com o Pr. Arilton de Oliveira, o Pr. Apolo Abráscio (ANRS) e o Pr. Eliéser Vargas (USB). Valor: R$ 600,00, com hospedagem e alimentação (o transporte não está incluso), em até 5x no cartão de crédito.",
+      "imagem": "imagens/retiro-homens-2027.jpg",
+      "arte_inteira": true,
+      "botoes": [
+        {
+          "texto": "Fazer a inscrição",
+          "link": "https://ingressos.eventodaigreja.com.br/retiro-ministerio-do-homem-anrs-inabalaveis-73dbd1ef"
+        }
+      ]
+    },
+    {
       "titulo": "Oferta do Pinheirinho",
       "quando": "Dezembro",
       "texto": "Pegue um envelope vermelho na árvore de Natal da igreja, coloque a sua oferta e devolva com o coração agradecido. Também dá para ofertar pelo 7me, no departamento da ASA. Toda a oferta vai para a ASA. Dúvidas? Fale com a Adriangela Diniz ou a Jadete Ritter.",

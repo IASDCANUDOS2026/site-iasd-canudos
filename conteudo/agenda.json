@@ -45,10 +45,22 @@
       "detalhes": "16h • Encenação, músicas e sorteios"
     },
     {
+      "data": "2026-12-31",
+      "data_fim": "",
+      "titulo": "Último dia de inscrição no Retiro do Ministério do Homem 2027",
+      "detalhes": "R$ 600,00 • inscrição pelo link do destaque"
+    },
+    {
       "data": "2027-02-05",
       "data_fim": "2027-02-08",
       "titulo": "Acamp de Verão 2027: Reconectados",
       "detalhes": "Summer Park, Dois Irmãos"
+    },
+    {
+      "data": "2027-06-18",
+      "data_fim": "2027-06-20",
+      "titulo": "Retiro do Ministério do Homem 2027: Inabaláveis",
+      "detalhes": "CATRE SC • Pr. Arilton de Oliveira, Pr. Apolo Abráscio e Pr. Eliéser Vargas"
     }
   ]
 }
