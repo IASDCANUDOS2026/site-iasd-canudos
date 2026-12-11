@@ -75,6 +75,15 @@ content:
       - { name: data, label: "Data (ex.: 12/12/2026)", type: string }
       - { name: texto, label: Texto, type: text }
       - { name: imagem, label: Imagem (opcional), type: image }
+      - name: anteriores
+        label: "Meditações anteriores (coloque a mais nova em cima)"
+        type: object
+        list: true
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: data, label: "Data (ex.: 05/12/2026)", type: string }
+          - { name: texto, label: Texto, type: text }
+          - { name: imagem, label: Imagem (opcional), type: image }
 
   - name: lideres
     label: "🙌 Líderes dos departamentos"

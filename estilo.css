@@ -364,3 +364,10 @@ textarea.cx-in-t{border:2px solid #c9d2e0;border-radius:14px;padding:12px;font-s
 .cal-sel li span{display:block;color:var(--muted);font-size:14px}
 .cal-sel li.fx{background:#eef3fb}
 @media (max-width:899px){.cal{max-width:400px;width:100%;justify-self:center}.cal-d{aspect-ratio:auto;height:40px}}
+
+.medant{display:grid;gap:12px}
+.medant .btn{justify-self:start;cursor:pointer;font:inherit;font-weight:700}
+.medlist{display:grid;gap:8px}
+.medold summary span small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+.medold p{padding:0 0 14px}
+.card.give7,.app.give7{background:var(--navy);color:#fff;border-color:var(--navy)}
