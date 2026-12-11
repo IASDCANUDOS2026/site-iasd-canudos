@@ -168,7 +168,7 @@ async function main() {
   $('crencas').innerHTML = (cr.grupos || []).map(gr => `<div class="cgrupo"><h3>${esc(gr.nome)}</h3>${(gr.crencas || []).map(c => `<details class="crenca"><summary><span class="cn">${esc(c.numero)}</span>${esc(c.titulo)}</summary><p>${esc(c.texto)}</p>${c.versos ? `<p class="hint">📖 ${esc(c.versos)}</p>` : ''}</details>`).join('')}</div>`).join('');
 
   // geral
-  $('brand').innerHTML = `${esc(g.nome || 'IASD Canudos')}<small>${esc(g.cidade || '')}</small>`;
+  $('brand').innerHTML = `Igreja Adventista<br>do Sétimo Dia<small>${esc(g.cidade || '')}</small>`;
   $('hero-title').innerHTML = `${esc(g.boas_vindas_titulo)} <span>${esc(g.boas_vindas_destaque)}</span>`;
   $('hero-text').textContent = g.boas_vindas_texto || '';
   $('chips').innerHTML = (g.horarios || []).map(h => `<span class="chip">${esc(h.texto)}</span>`).join('');

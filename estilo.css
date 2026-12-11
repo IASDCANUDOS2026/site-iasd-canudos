@@ -395,3 +395,7 @@ textarea.cx-in-t{border:2px solid #c9d2e0;border-radius:14px;padding:12px;font-s
 .medold-card{border-top:1px solid #edf0f5;padding-top:14px;display:grid;gap:10px}
 .medold-card h3{margin:0;font-family:var(--display);color:var(--navy)}
 .medold-card .texto{white-space:pre-line;margin:0}
+
+.brand{font-size:17px;line-height:1.08}
+.brand small{margin-top:4px}
+.cx-priv{font-size:13px;color:var(--muted);margin:18px 0 0;line-height:1.45}
