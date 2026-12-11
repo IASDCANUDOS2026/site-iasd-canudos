@@ -98,8 +98,16 @@ async function main() {
   $('wa').href = g.link_whatsapp || '#'; $('wa').hidden = !g.link_whatsapp;
   $('dizimo').href = $('asa-oferta').href = g.link_dizimo || '#';
   $('fotos').href = g.link_fotos || '#';
+  const q = encodeURIComponent(g.endereco_mapa || g.endereco || '');
+  $('chegar-txt').textContent = g.como_chegar || '';
+  $('chegar-end').textContent = g.endereco_mapa || g.endereco || '';
+  $('chegar-hor').textContent = (g.horarios || []).map(h => h.texto).join('  |  ');
+  $('mapa').src = `https://maps.google.com/maps?q=${q}&z=16&output=embed`;
+  $('gmaps').href = `https://www.google.com/maps/search/?api=1&query=${q}`;
+  $('waze').href = `https://waze.com/ul?q=${q}&navigate=yes`;
+  $('uber').href = `https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[formatted_address]=${q}`;
   if (g.aviso) { $('aviso').textContent = g.aviso; $('aviso').hidden = false; }
-  $('rodape').innerHTML = `<span><b>${esc(g.nome)}</b> • ${esc(g.endereco)}</span>` +
+  $('rodape').innerHTML = `<span><b>${esc(g.nome)}</b> • <a href="#chegar">${esc(g.endereco)}</a></span>` +
     (g.instagram ? `<span><a href="https://instagram.com/${esc(g.instagram)}" target="_blank" rel="noopener">Instagram @${esc(g.instagram)}</a></span>` : '') +
     (g.link_whatsapp ? `<span><a href="${esc(g.link_whatsapp)}" target="_blank" rel="noopener">Grupo de avisos no WhatsApp</a></span>` : '') +
     (g.link_dizimo ? `<span><a href="${esc(g.link_dizimo)}" target="_blank" rel="noopener">Dízimos e ofertas</a></span>` : '');
@@ -140,7 +148,7 @@ async function main() {
 }
 
 // ---------- Abas ----------
-const views = ['inicio','pregadores','agenda','pordosol','apps','lideres','receitas','asa','clubes','noticias','fotos'];
+const views = ['inicio','pregadores','agenda','chegar','pordosol','apps','lideres','receitas','asa','clubes','noticias','fotos'];
 function show() {
   const h = location.hash.slice(1), v = views.includes(h) ? h : 'inicio';
   views.forEach(n => { $('v-' + n).hidden = n !== v; });

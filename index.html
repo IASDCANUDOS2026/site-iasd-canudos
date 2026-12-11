@@ -25,7 +25,7 @@
 </div></header>
 
 <nav class="tabs" aria-label="Seções"><div class="wrap">
-  <a href="#inicio">📣 Destaques</a><a href="#pregadores">🎤 Pregadores</a><a href="#agenda">📅 Agenda</a><a href="#pordosol">🌅 Pôr do sol</a><a href="#apps">📱 Apps e dízimo</a><a href="#lideres">🙌 Líderes</a><a href="#receitas">🥗 Receitas</a><a href="#asa">🤝 ASA</a><a href="#clubes">⛺ Desbravadores e Aventureiros</a><a href="#noticias">📰 Notícias</a><a href="#fotos">📸 Fotos</a>
+  <a href="#inicio">📣 Destaques</a><a href="#pregadores">🎤 Pregadores</a><a href="#agenda">📅 Agenda</a><a href="#chegar">📍 Como chegar</a><a href="#pordosol">🌅 Pôr do sol</a><a href="#apps">📱 Apps e dízimo</a><a href="#lideres">🙌 Líderes</a><a href="#receitas">🥗 Receitas</a><a href="#asa">🤝 ASA</a><a href="#clubes">⛺ Desbravadores e Aventureiros</a><a href="#noticias">📰 Notícias</a><a href="#fotos">📸 Fotos</a>
 </div></nav>
 
 <main class="wrap">
@@ -92,6 +92,16 @@
 <section class="view" id="v-noticias" hidden>
   <div class="sechead"><h2><span class="emo">📰</span><u>Notícias</u></h2><p class="lead">O que aconteceu na nossa igreja.</p></div>
   <div class="cards" id="noticias"></div>
+</section>
+
+<section class="view" id="v-chegar" hidden>
+  <div class="sechead"><h2><span class="emo">📍</span><u>Como chegar</u></h2><p class="lead" id="chegar-txt"></p></div>
+  <div class="card mapcard">
+    <div class="map"><iframe id="mapa" title="Mapa da IASD Canudos" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    <div class="t"><span class="tag">Endereço</span><h3 id="chegar-end"></h3><p class="hint" id="chegar-hor"></p>
+      <div class="btns"><a class="btn primary" id="gmaps" target="_blank" rel="noopener">Abrir no Google Maps</a><a class="btn" id="waze" target="_blank" rel="noopener">Abrir no Waze</a><a class="btn" id="uber" target="_blank" rel="noopener">Pedir Uber</a></div>
+    </div>
+  </div>
 </section>
 
 <section class="view" id="v-fotos" hidden>

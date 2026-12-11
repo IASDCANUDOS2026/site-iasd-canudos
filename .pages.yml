@@ -189,6 +189,8 @@ content:
       - { name: nome, label: Nome da igreja, type: string }
       - { name: cidade, label: Cidade, type: string }
       - { name: endereco, label: Endereço, type: string }
+      - { name: endereco_mapa, label: Endereço para o mapa (Como chegar), type: string }
+      - { name: como_chegar, label: Texto da aba Como chegar (referência, estacionamento etc.), type: text }
       - name: horarios
         label: Horários dos cultos (etiquetas do topo)
         type: object

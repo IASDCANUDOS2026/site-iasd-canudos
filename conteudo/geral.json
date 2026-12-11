@@ -2,6 +2,8 @@
   "nome": "IASD Canudos",
   "cidade": "Novo Hamburgo • RS",
   "endereco": "R. Pedro Wickert, 80, Canudos, Novo Hamburgo",
+  "endereco_mapa": "Rua Pedro Wickert, 80 - Canudos, Novo Hamburgo - RS",
+  "como_chegar": "Estamos no bairro Canudos, em Novo Hamburgo. Chegue uns minutinhos antes: vai ser uma alegria receber você!",
   "horarios": [
     {
       "texto": "Sábado • 8h45"
