@@ -207,12 +207,12 @@ footer .wrap{border-top-color:#e3e8ef}
 .mapcard .t{padding:18px 20px 22px;display:grid;gap:8px}
 
 /* Canudos em destaque (logo do boletim) */
-.mast{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:end;gap:8px;border-bottom:3px solid var(--navy);padding-bottom:4px}
+.mast{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);max-width:100%;align-items:end;gap:8px;border-bottom:3px solid var(--navy);padding-bottom:4px}
 .mast-t{display:grid;padding-bottom:10px}
-.mast-t b{font-family:"Bebas Neue",var(--display);font-weight:400;line-height:.9;white-space:nowrap;font-size:clamp(38px,9.4vw,92px);color:var(--navy);letter-spacing:.01em}
+.mast-t b{font-family:"Bebas Neue",var(--display);font-weight:400;line-height:.9;white-space:nowrap;font-size:clamp(38px,9.4vw,84px);color:var(--navy);letter-spacing:.01em}
 .mast-t b+b{color:#c29e6d}
 .mast-t small{margin-top:10px;font-size:11px;font-weight:700;letter-spacing:.14em;white-space:nowrap;text-transform:uppercase;color:var(--navy)}
-.mast img{width:100%;height:auto;display:block}
+.mast img{width:100%;height:auto;max-height:250px;object-fit:contain;object-position:right bottom;display:block}
 /* botão Muito prazer */
 .conexao{all:unset;cursor:pointer;display:grid;gap:4px;padding:22px 24px;border-radius:20px;color:#fff;position:relative;overflow:hidden;
   background:linear-gradient(120deg,#00234c 0%,#123d7a 60%,#1f5cab 100%);box-shadow:0 10px 30px rgba(0,35,76,.2)}
@@ -243,3 +243,4 @@ textarea.cx-in-t{border:2px solid #c9d2e0;border-radius:14px;padding:12px;font-s
 .cx-nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:6px}
 .cx-nav .btn{cursor:pointer;font:inherit;font-weight:700}
 .cx-err{color:#c0392b;font-weight:600}
+@media (min-width:900px){nav.tabs .wrap{flex-wrap:wrap;overflow:visible}}
