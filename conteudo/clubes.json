@@ -48,16 +48,16 @@
     "diretoria": "Nome e WhatsApp a confirmar"
   },
   "inscricao": {
-    "ativo": false,
-    "link_formulario_google": "",
+    "ativo": true,
+    "link_formulario_google": "https://docs.google.com/forms/d/e/1FAIpQLSewkfKuAbcE8ok3albrsbe5iCG6o8t2Lgja_PVPLThVwlsj4A/viewform",
     "campos_google": {
-      "clube": "",
-      "nome": "",
-      "idade": "",
-      "responsavel": "",
-      "whatsapp": "",
-      "igreja": "",
-      "duvida": ""
+      "clube": "entry.1601722533",
+      "nome": "entry.1716763864",
+      "idade": "entry.2018035174",
+      "responsavel": "entry.673193469",
+      "whatsapp": "entry.1541077245",
+      "igreja": "entry.1473178695",
+      "duvida": "entry.1042099757"
     }
   }
 }
