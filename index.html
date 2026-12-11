@@ -8,7 +8,7 @@
 <meta name="description" content="Igreja Adventista do Sétimo Dia de Canudos, Novo Hamburgo: destaques da semana, agenda, pregadores e muito mais.">
 <link rel="icon" href="imagens/logo-iasd.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Dancing+Script:wght@700&family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
@@ -16,8 +16,9 @@
   <div class="brandrow"><div class="logo"><img src="imagens/logo-iasd.svg" alt="Logo da Igreja Adventista"></div>
     <div class="brand" id="brand">IASD Canudos<small>Novo Hamburgo • RS</small></div></div>
   <div class="hero">
+    <img class="predio" src="imagens/predio-canudos.webp" alt="" aria-hidden="true">
     <svg class="doodle d-mega" viewBox="0 0 200 160" aria-hidden="true"><g stroke="#f2b94b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M40 70 L120 30 L120 130 L40 100 Z" fill="rgba(242,185,75,.18)"/><rect x="18" y="68" width="26" height="34" rx="8" fill="none"/><path d="M60 100 L70 140 L90 140 L82 106" fill="none"/><path d="M140 55 L168 40 M146 80 L180 80 M140 105 L168 120" fill="none"/></g></svg>
-    <h1 id="hero-title">Feliz sábado! <span>Que bom ter você aqui.</span></h1>
+    <h1 id="hero-title">Seja bem-vindo! <span>Que bom ter você aqui.</span></h1>
     <p id="hero-text"></p>
     <div class="chips" id="chips"></div>
     <div class="sun" id="sunhero"></div>
@@ -26,18 +27,14 @@
 </div></header>
 
 <nav class="tabs" aria-label="Seções"><div class="wrap">
-  <a href="#inicio">📣 Destaques</a><a href="#pregadores">🎤 Pregadores</a><a href="#agenda">📅 Agenda</a><a href="#chegar">📍 Como chegar</a><a href="#pordosol">🌅 Pôr do sol</a><a href="#apps">📱 Apps e dízimo</a><a href="#lideres">🙌 Líderes</a><a href="#receitas">🥗 Receitas</a><a href="#asa">🤝 ASA</a><a href="#clubes">⛺ Desbravadores e Aventureiros</a><a href="#noticias">📰 Notícias</a><a href="#fotos">📸 Fotos</a>
+  <a href="#inicio">📣 Destaques</a><a href="#pregadores">🎤 Pregadores</a><a href="#agenda">📅 Agenda</a><a href="#chegar">📍 Como chegar</a><a href="#pordosol">🌅 Pôr do sol</a><a href="#apps">📱 Apps</a><a href="#lideres">🙌 Líderes</a><a href="#receitas">🥗 Receitas</a><a href="#asa">🤝 ASA</a><a href="#clubes">⛺ Desbravadores e Aventureiros</a><a href="#noticias">📰 Notícias</a><a href="#fotos">📸 Fotos</a>
 </div></nav>
 
 <main class="wrap">
 <p class="card" id="aviso" hidden></p>
 
 <section class="view" id="v-inicio">
-  <div class="mast" aria-label="Canudos em destaque">
-    <div class="mast-t"><b>Canudos</b><b>em destaque</b><small>Boletim informativo</small></div>
-    <img src="imagens/predio-canudos.webp" alt="Desenho da Igreja Adventista de Canudos" width="800" height="624">
-  </div>
-  <button class="conexao" id="conexao-btn" type="button" hidden><span class="c1" id="conexao-tit">Muito prazer!</span><span class="c2" id="conexao-cha">Primeira vez conosco? Clique aqui</span><span class="c3">Cartão de conexão</span></button>
+  <button class="conexao" id="conexao-btn" type="button" hidden><span class="c1" id="conexao-tit">Muito prazer!</span><span class="c2" id="conexao-cha">Primeira vez conosco? Conte um pouquinho sobre você.</span><span class="c3">Clique aqui →</span></button>
   <div class="sechead"><h2><span class="emo">📣</span><u>Destaques</u> da semana</h2><p class="lead" id="dest-sub"></p></div>
   <div class="grid" id="dest"></div>
 </section>
@@ -63,7 +60,7 @@
 </section>
 
 <section class="view" id="v-apps" hidden>
-  <div class="sechead"><h2><span class="emo">📱</span><u>Apps</u> e dízimo</h2><p class="lead" id="devmsg">Toque no botão para abrir o app. Se ainda não tiver, ele abre a loja para baixar.</p></div>
+  <div class="sechead"><h2><span class="emo">📱</span><u>Apps</u></h2><p class="lead" id="devmsg">Toque no botão para abrir o app. Se ainda não tiver, ele abre a loja para baixar.</p></div>
   <div class="card give7"><span class="sticker">Sem baixar nada!</span><h3>💛 Dízimos e ofertas da IASD Canudos</h3><p>Abre a página oficial do 7me já com a nossa igreja escolhida. É só preencher o valor do dízimo e da oferta e seguir os passos.</p><div class="btns"><a class="btn primary" id="dizimo" href="#" target="_blank" rel="noopener">Devolver dízimo e ofertar</a></div></div>
   <div class="apps">
     <div class="app"><div class="top"><div class="icon i7">7me</div><div><h3>7me</h3><p class="hint">App oficial da Igreja Adventista: dízimos, ofertas e a sua igreja local.</p></div></div><div class="btns" data-app="7me"></div></div>

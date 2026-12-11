@@ -244,3 +244,14 @@ textarea.cx-in-t{border:2px solid #c9d2e0;border-radius:14px;padding:12px;font-s
 .cx-nav .btn{cursor:pointer;font:inherit;font-weight:700}
 .cx-err{color:#c0392b;font-weight:600}
 @media (min-width:900px){nav.tabs .wrap{flex-wrap:wrap;overflow:visible}}
+
+/* 11/12 noite: megafone virado para o texto, desenho da igreja no fundo do topo, Muito prazer discreto */
+.d-mega{transform:scaleX(-1) rotate(-10deg)}
+@keyframes wig2{0%,100%{transform:scaleX(-1) rotate(-10deg)}50%{transform:scaleX(-1) rotate(-6deg)}}
+.hero .predio{position:absolute;right:-30px;bottom:-10px;width:min(560px,85%);filter:brightness(0) invert(1);opacity:.11;pointer-events:none}
+.mast{display:none}
+.conexao{background:#eef3fb;color:var(--navy);box-shadow:none;border:1px solid #d6e0ef;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 16px}
+.conexao .c1{font-family:var(--display);font-size:clamp(22px,4.6vw,28px);font-weight:700;color:var(--navy);line-height:1.15}
+.conexao .c2{font-size:15px;font-weight:500;color:var(--muted);grid-column:1}
+.conexao .c3{position:static;grid-column:2;grid-row:1 / span 2;opacity:1;letter-spacing:0;text-transform:none;font-size:15px;background:var(--gold);color:var(--navy);padding:10px 16px;border-radius:999px;white-space:nowrap}
+@media (max-width:420px){.conexao{grid-template-columns:1fr}.conexao .c3{grid-column:1;grid-row:auto;justify-self:start;margin-top:8px}}
