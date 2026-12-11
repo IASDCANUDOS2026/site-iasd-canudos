@@ -1,37 +1,42 @@
 {
-  "subtitulo": "Sábado, 28 de novembro de 2026.",
+  "subtitulo": "Sábado, 12 de dezembro de 2026.",
   "anuncios": [
     {
-      "titulo": "Encontros com Saúde",
+      "titulo": "Programa especial com o Coral Jovem NH",
+      "quando": "Hoje • 8h45",
+      "texto": "No culto de adoração de hoje, teremos um programa especial com o Coral Jovem de Novo Hamburgo. Convide alguém para vir com você! Depois do culto, almoço junta-pratos com a liderança e, em seguida, a reunião de Planejamento 2027.",
+      "imagem": "imagens/coral-jovem-nh.jpg",
+      "arte_inteira": true,
+      "botoes": []
+    },
+    {
+      "titulo": "Encontros com Saúde: último do ano",
       "quando": "Hoje • 15h",
-      "texto": "Com o Prof. Carlos Otávio, aqui na IASD Canudos. Informações: (51) 99949-0716.",
-      "imagem": "imagens/encontros-com-saude.jpg",
+      "texto": "Com o Prof. Carlos Otávio, aqui na IASD Canudos. Tema: \"O 3º remédio de Deus e como curar muitas doenças com ele\".",
+      "imagem": "imagens/encontros-com-saude-12-12.jpg",
       "arte_inteira": true,
       "botoes": []
     },
     {
-      "titulo": "Celebração JA: ReConectados",
-      "quando": "Hoje • 17h",
-      "texto": "Na Igreja Central de Novo Hamburgo, com investidura de líderes JA e lançamento do Ministério Jovem 2027.",
-      "imagem": "imagens/celebracao-ja.jpg",
+      "titulo": "Especial de Natal de Canudos",
+      "quando": "Sábado, 19/12 • 16h",
+      "texto": "Venha celebrar conosco o nascimento de Jesus! Encenação, músicas e sorteios. Convide a sua família e os seus amigos!",
+      "imagem": "imagens/especial-natal.jpg",
       "arte_inteira": true,
       "botoes": []
     },
     {
-      "titulo": "Mutirão de Natal: Desafio 1",
-      "quando": "Até domingo, 29/11",
-      "texto": "Cada 1 litro de leite vale +30 pontos. Um pacote de 500 g de leite em pó faz 4 litros!",
-      "imagem": "imagens/mutirao-desafio-1.jpg",
+      "titulo": "Oferta do Pinheirinho",
+      "quando": "Dezembro",
+      "texto": "Pegue um envelope vermelho na árvore de Natal da igreja, coloque a sua oferta e devolva com o coração agradecido. Também dá para ofertar pelo 7me, no departamento da ASA. Toda a oferta vai para a ASA. Dúvidas? Fale com a Adriangela Diniz ou a Jadete Ritter.",
+      "imagem": "imagens/oferta-pinheirinho.jpg",
       "arte_inteira": true,
-      "botoes": []
-    },
-    {
-      "titulo": "Missão Calebe: culto de consagração",
-      "quando": "11/12 • 19h30",
-      "texto": "Com o Pr. Giliard G. Ferreira e entrega das camisetas.",
-      "imagem": "imagens/missao-calebe.jpg",
-      "arte_inteira": true,
-      "botoes": []
+      "botoes": [
+        {
+          "texto": "Ofertar pelo 7me",
+          "link": "https://giving.7me.app/guest-donation/church/49883ad5-325d-4427-9c85-5bbfc478226f"
+        }
+      ]
     },
     {
       "titulo": "Reforma da igreja",

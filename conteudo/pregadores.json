@@ -1,25 +1,39 @@
 {
   "pregadores": [
     {
-      "dia": "Domingo, 29/11",
-      "nome": "Cantata de Natal",
-      "funcao": "Escola Adventista Canudos",
-      "horario": "18h e 19h30",
-      "foto": "imagens/cantata.png"
+      "dia": "Sábado, 12/12",
+      "nome": "Coral Jovem NH",
+      "funcao": "Programa especial",
+      "horario": "Culto de adoração • 8h45",
+      "foto": ""
     },
     {
-      "dia": "Quarta, 02/12",
-      "nome": "Jair Pedroso",
+      "dia": "Domingo, 13/12",
+      "nome": "Victória Fortes",
+      "funcao": "Culto evangelístico",
+      "horario": "19h30",
+      "foto": ""
+    },
+    {
+      "dia": "Quarta, 16/12",
+      "nome": "Ministério da Mulher",
       "funcao": "Culto de oração",
       "horario": "19h30",
-      "foto": "imagens/jair-pedroso.png"
+      "foto": ""
     },
     {
-      "dia": "Sábado, 05/12",
-      "nome": "Thiago Batista",
-      "funcao": "Departamental de Educação",
-      "horario": "Culto de adoração • 8h45",
-      "foto": "imagens/thiago-batista.png"
+      "dia": "Sábado, 19/12",
+      "nome": "Cyndel Damaceno",
+      "funcao": "Culto de adoração",
+      "horario": "8h45",
+      "foto": "imagens/cyndel-damaceno.jpg"
+    },
+    {
+      "dia": "Domingo, 20/12",
+      "nome": "Alana Schneider",
+      "funcao": "Culto evangelístico",
+      "horario": "19h30",
+      "foto": ""
     }
   ]
 }
