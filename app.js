@@ -137,7 +137,7 @@ async function main() {
   $('lideres').innerHTML = (li.lideres || []).map(l => `<div class="card leader">${l.foto ? `<img src="${img(l.foto)}" alt="Foto de ${esc(l.nome)}" loading="lazy">` : `<div class="ini">${iniciais(l.nome)}</div>`}<span class="dep">${esc(l.departamento)}</span><h3>${esc(l.nome)}</h3><span class="hint">${esc(l.funcao)}</span></div>`).join('') || '<div class="empty">As fotos dos líderes de cada departamento vão aparecer aqui. 📷</div>';
 
   // receitas
-  $('receitas').innerHTML = (re.receitas || []).map(r => `<div class="card">${r.imagem ? `<img src="${img(r.imagem)}" alt="" style="border-radius:16px">` : ''}<span class="tag">${esc(r.categoria)}</span><h3>${esc(r.titulo)}</h3><p style="white-space:pre-line">${esc(r.texto)}</p>${r.fonte ? `<p class="hint">${esc(r.fonte)}</p>` : ''}</div>`).join('');
+  $('receitas').innerHTML = (re.receitas || []).map(r => `<div class="card">${r.imagem ? `<img src="${img(r.imagem)}" alt="" style="border-radius:16px">` : ''}<span class="tag">${esc(r.categoria)}</span><h3>${esc(r.titulo)}</h3>${r.indicado ? `<p class="indicado"><b>Indicado para:</b> ${esc(r.indicado)}</p>` : ''}<p style="white-space:pre-line">${esc(r.texto)}</p>${r.fonte ? `<p class="hint">${esc(r.fonte)}</p>` : ''}</div>`).join('');
   $('receitas-aviso').textContent = re.aviso || ''; $('receitas-aviso').hidden = !re.aviso;
 
   // ASA
