@@ -72,7 +72,7 @@ content:
     path: conteudo/meditacao.json
     fields:
       - { name: titulo, label: Título, type: string }
-      - { name: data, label: "Data (ex.: 12/12/2026)", type: string }
+      - { name: data, label: "Data da sexta-feira (ex.: 11/12/2026)", type: string }
       - { name: texto, label: Texto, type: text }
       - { name: imagem, label: Imagem (opcional), type: image }
       - name: anteriores
@@ -81,7 +81,7 @@ content:
         list: true
         fields:
           - { name: titulo, label: Título, type: string }
-          - { name: data, label: "Data (ex.: 05/12/2026)", type: string }
+          - { name: data, label: "Data da sexta-feira (ex.: 05/12/2026)", type: string }
           - { name: texto, label: Texto, type: text }
           - { name: imagem, label: Imagem (opcional), type: image }
 

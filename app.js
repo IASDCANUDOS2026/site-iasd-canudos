@@ -97,6 +97,44 @@ function renderCal(a) {
   draw();
 }
 
+// ---------- Meditações anteriores: calendário só de sextas-feiras ----------
+function renderMedAnt(ant) {
+  $('medant').hidden = false;
+  const btn = $('medant-btn'), box = $('medlist');
+  const toggle = () => { const o = box.hidden; box.hidden = !o; btn.setAttribute('aria-expanded', String(o)); btn.textContent = o ? '📚 Esconder meditações anteriores' : `📚 Ver meditações anteriores${ant.length ? ` (${ant.length})` : ''}`; };
+  btn.textContent = `📚 Ver meditações anteriores${ant.length ? ` (${ant.length})` : ''}`;
+  btn.onclick = toggle;
+  if (!ant.length) { box.innerHTML = '<div class="empty">As meditações das semanas anteriores vão ficar guardadas aqui. 🙏</div>'; return; }
+  const pd = s => { const m = /(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(s || ''); return m ? {y: +m[3], m: +m[2], d: +m[1]} : parseD(s); };
+  const sexta = p => { const dt = new Date(Date.UTC(p.y, p.m - 1, p.d)); const wd = dt.getUTCDay(); if (wd !== 5) dt.setUTCDate(dt.getUTCDate() - ((wd + 2) % 7)); return {y: dt.getUTCFullYear(), m: dt.getUTCMonth() + 1, d: dt.getUTCDate()}; };
+  const meds = {}, semData = [];
+  ant.forEach(m => { const p = pd(m.data); if (!p) { semData.push(m); return; } const f = sexta(p); meds[key(f)] = {...m, f}; });
+  const ks = Object.keys(meds).map(Number).sort((x, y) => y - x);
+  let sel = ks.length ? meds[ks[0]].f : null, vy = sel ? sel.y : today().y, vm = sel ? sel.m : today().m;
+  box.innerHTML = `<div class="medcal">${ks.length ? `<p class="hint">Toque numa sexta-feira dourada para ler a meditação daquele pôr do sol.</p>
+    <div class="cal-h"><button type="button" class="cal-nav" id="mc-prev" aria-label="Mês anterior">‹</button><b id="mc-mes"></b><button type="button" class="cal-nav" id="mc-next" aria-label="Próximo mês">›</button></div>
+    <div class="msx" id="mc-sex"></div><div id="mc-sel"></div>` : ''}${semData.map(m => `<details class="crenca medold"><summary><span>${esc(m.titulo)}</span></summary><p style="white-space:pre-line">${esc(m.texto)}</p></details>`).join('')}</div>`;
+  if (!ks.length) return;
+  function draw() {
+    $('mc-mes').textContent = `${MESES[vm - 1]} ${vy}`;
+    const n = new Date(Date.UTC(vy, vm, 0)).getUTCDate(); let html = '';
+    for (let d = 1; d <= n; d++) {
+      if (new Date(Date.UTC(vy, vm - 1, d)).getUTCDay() !== 5) continue;
+      const k = vy * 10000 + vm * 100 + d, has = !!meds[k], isSel = sel && key(sel) === k;
+      html += `<button type="button" class="msx-d${has ? ' on' : ''}${isSel ? ' sel' : ''}" data-d="${d}" ${has ? '' : 'disabled'} aria-label="Sexta-feira, ${d} de ${MESES[vm - 1]}${has ? ', com meditação' : ', sem meditação'}"><small>sex</small>${d}</button>`;
+    }
+    $('mc-sex').innerHTML = html;
+    const m = sel && meds[key(sel)];
+    $('mc-sel').innerHTML = m && m.f.y === vy && m.f.m === vm
+      ? `<article class="medold-card"><span class="tag">🌅 Sexta-feira, ${m.f.d} de ${MESES[m.f.m - 1]} de ${m.f.y}</span><h3>${esc(m.titulo)}</h3>${m.imagem ? `<img src="${img(m.imagem)}" alt="" style="border-radius:14px">` : ''}<p class="texto">${esc(m.texto)}</p></article>`
+      : '<p class="hint">Nenhuma meditação guardada neste mês.</p>';
+  }
+  $('mc-sex').onclick = e => { const b = e.target.closest('button[data-d]:not([disabled])'); if (!b) return; sel = {y: vy, m: vm, d: +b.dataset.d}; draw(); };
+  $('mc-prev').onclick = () => { vm--; if (vm < 1) { vm = 12; vy--; } draw(); };
+  $('mc-next').onclick = () => { vm++; if (vm > 12) { vm = 1; vy++; } draw(); };
+  draw();
+}
+
 function renderApps(g) {
   APPS['7me'].web = g.link_dizimo;
   const ua = navigator.userAgent || '';
@@ -162,14 +200,7 @@ async function main() {
   renderAgenda(ag);
 
   // meditação
-  const ant = (me.anteriores || []).filter(m => m.titulo || m.texto);
-  $('medant').hidden = false;
-  if (!ant.length) { $('medant-btn').textContent = '📚 Ver meditações anteriores'; $('medlist').innerHTML = '<div class="empty">As meditações das semanas anteriores vão ficar guardadas aqui. 🙏</div>'; $('medant-btn').onclick = () => { const o = $('medlist').hidden; $('medlist').hidden = !o; $('medant-btn').setAttribute('aria-expanded', String(o)); }; }
-  if (ant.length) {
-    $('medant-btn').textContent = `📚 Ver meditações anteriores (${ant.length})`;
-    $('medlist').innerHTML = ant.map(m => `<details class="crenca medold"><summary><span>${esc(m.titulo)}${m.data ? `<small>${esc(m.data)}</small>` : ''}</span></summary>${m.imagem ? `<img src="${img(m.imagem)}" alt="" style="border-radius:14px;margin-bottom:10px">` : ''}<p style="white-space:pre-line">${esc(m.texto)}</p></details>`).join('');
-    $('medant-btn').onclick = () => { const o = $('medlist').hidden; $('medlist').hidden = !o; $('medant-btn').setAttribute('aria-expanded', String(o)); $('medant-btn').textContent = o ? '📚 Esconder meditações anteriores' : `📚 Ver meditações anteriores (${ant.length})`; };
-  }
+  renderMedAnt((me.anteriores || []).filter(m => m.titulo || m.texto));
   $('medit').innerHTML = `<span class="tag">🙏 Meditação do pôr do sol${me.data ? ' • ' + esc(me.data) : ''}</span><h3>${esc(me.titulo)}</h3>${me.imagem ? `<img src="${img(me.imagem)}" alt="" style="border-radius:16px">` : ''}<p class="texto">${esc(me.texto)}</p>`;
 
   renderApps(g);

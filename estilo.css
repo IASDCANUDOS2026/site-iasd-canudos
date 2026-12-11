@@ -381,3 +381,17 @@ textarea.cx-in-t{border:2px solid #c9d2e0;border-radius:14px;padding:12px;font-s
   .hero{background:transparent;box-shadow:none;border-radius:0;margin-top:6px;padding:22px 0 34px;overflow:visible}
   .hero .predio{right:-60px;bottom:-34px;width:min(520px,110%);opacity:.12}
 }
+
+.medcal{display:grid;gap:12px;background:#fff;border:1px solid #e3e8ef;border-radius:20px;padding:16px;box-shadow:0 6px 20px rgba(0,35,76,.06)}
+.medcal .cal-h{margin:0;width:100%;max-width:360px;justify-self:center}
+.medold-card{max-width:760px}
+.msx{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.msx-d{all:unset;box-sizing:border-box;width:58px;height:64px;border-radius:16px;display:grid;place-items:center;align-content:center;gap:0;font:700 20px/1.1 var(--display);color:#a3adbd;background:#f3f5f9;font-variant-numeric:tabular-nums}
+.msx-d small{font:600 11px/1 var(--body,inherit);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.msx-d.on{cursor:pointer;background:#fdf3dc;color:var(--navy);box-shadow:inset 0 0 0 2px var(--gold)}
+.msx-d.on:hover{background:#fbe9c0}
+.msx-d.on:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.msx-d.sel{background:var(--navy);color:#fff;box-shadow:inset 0 0 0 2px var(--navy)}
+.medold-card{border-top:1px solid #edf0f5;padding-top:14px;display:grid;gap:10px}
+.medold-card h3{margin:0;font-family:var(--display);color:var(--navy)}
+.medold-card .texto{white-space:pre-line;margin:0}
