@@ -4,6 +4,14 @@
   "legenda_foto": "",
   "departamentos": [
     {
+      "departamento": "Pastor escolar",
+      "cargo": "",
+      "nomes": [
+        "Pr. Álisson Piúco"
+      ],
+      "foto": ""
+    },
+    {
       "departamento": "Ancionato",
       "cargo": "",
       "nomes": [
@@ -262,6 +270,7 @@
     "Gabriel Bueno Fabian": "imagens/lider-gabriel-bueno-fabian.jpg",
     "Jocelaine Bueno Fabian": "imagens/lider-jocelaine-bueno-fabian.jpg",
     "Carlos Marcelo Fabian": "imagens/lider-carlos-marcelo-fabian.jpg",
-    "Daniel Valdir Nitsche": "imagens/lider-daniel-valdir-nitsche.jpg"
+    "Daniel Valdir Nitsche": "imagens/lider-daniel-valdir-nitsche.jpg",
+    "Pr. Álisson Piúco": "imagens/lider-alisson-piuco.jpg"
   }
 }

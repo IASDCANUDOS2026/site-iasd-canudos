@@ -418,3 +418,4 @@ textarea.cx-in-t{border:2px solid #c9d2e0;border-radius:14px;padding:12px;font-s
 .depcard li.cf{display:flex;align-items:center;gap:10px;padding:5px 0}
 .depcard li.cf img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);flex:none}
 .depcard img.depfoto{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;float:none;margin:0 0 12px}
+.depcard.hasf li:not(.cf){padding:5px 0 5px 66px;min-height:46px;display:flex;align-items:center}
