@@ -208,7 +208,10 @@ async function main() {
 
   // líderes
   $('lid-intro').textContent = li.introducao || '';
-  $('lideres').innerHTML = (li.lideres || []).map(l => `<div class="card leader">${l.foto ? `<img src="${img(l.foto)}" alt="Foto de ${esc(l.nome)}" loading="lazy">` : `<div class="ini">${iniciais(l.nome)}</div>`}<span class="dep">${esc(l.departamento)}</span><h3>${esc(l.nome)}</h3><span class="hint">${esc(l.funcao)}</span></div>`).join('') || '<div class="empty">As fotos dos líderes de cada departamento vão aparecer aqui. 📷</div>';
+  const deps = li.departamentos || [];
+  $('lideres').innerHTML = (li.foto_grupo ? `<figure class="lid-grupo"><img src="${img(li.foto_grupo)}" alt="Líderes da igreja" loading="lazy">${li.legenda_foto ? `<figcaption>${esc(li.legenda_foto)}</figcaption>` : ''}</figure>` : '')
+    + (deps.length ? `<div class="depgrid">${deps.map(d => `<div class="card depcard">${d.foto ? `<img src="${img(d.foto)}" alt="" loading="lazy">` : ''}<h3>${esc(d.departamento)}</h3>${d.cargo ? `<span class="cargo">${esc(d.cargo)}</span>` : ''}<ul>${(d.nomes || []).map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>`).join('')}</div>`
+      : '<div class="empty">Os líderes de cada departamento vão aparecer aqui. 📷</div>');
 
   // receitas
   $('receitas').innerHTML = (re.receitas || []).map(r => `<div class="card">${r.imagem ? `<img src="${img(r.imagem)}" alt="" style="border-radius:16px">` : ''}<span class="tag">${esc(r.categoria)}</span><h3>${esc(r.titulo)}</h3>${r.indicado ? `<p class="indicado"><b>Indicado para:</b> ${esc(r.indicado)}</p>` : ''}<p style="white-space:pre-line">${esc(r.texto)}</p>${r.fonte ? `<p class="hint">${esc(r.fonte)}</p>` : ''}</div>`).join('');

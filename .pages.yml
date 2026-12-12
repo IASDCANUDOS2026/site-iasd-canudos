@@ -91,15 +91,17 @@ content:
     path: conteudo/lideres.json
     fields:
       - { name: introducao, label: Texto de abertura, type: text }
-      - name: lideres
-        label: Líderes
+      - { name: foto_grupo, label: "Foto de todos os líderes (opcional)", type: image }
+      - { name: legenda_foto, label: "Legenda da foto (opcional)", type: string }
+      - name: departamentos
+        label: Departamentos
         type: object
         list: true
         fields:
-          - { name: departamento, label: Departamento, type: string }
-          - { name: nome, label: Nome, type: string, required: true }
-          - { name: funcao, label: Função, type: string }
-          - { name: foto, label: "Foto (quadrada fica melhor)", type: image }
+          - { name: departamento, label: Departamento, type: string, required: true }
+          - { name: cargo, label: "Cargo (opcional, ex.: Coordenação)", type: string }
+          - { name: nomes, label: "Líderes (um nome por linha)", type: string, list: true }
+          - { name: foto, label: "Foto (opcional, quadrada fica melhor)", type: image }
 
   - name: receitas
     label: "🥗 Receitas"
