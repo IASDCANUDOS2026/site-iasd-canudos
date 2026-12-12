@@ -54,6 +54,14 @@
       "foto": ""
     },
     {
+      "departamento": "Clube de Aventureiros",
+      "cargo": "",
+      "nomes": [
+        "Michele Salbego"
+      ],
+      "foto": ""
+    },
+    {
       "departamento": "Clube de Desbravadores",
       "cargo": "",
       "nomes": [
@@ -286,6 +294,7 @@
     "Jadete Delourdes Santos Ritter": "imagens/lider-jadete-ritter.jpg",
     "Cloeci Bueno do Canto": "imagens/lider-cloeci-bueno-do-canto.jpg",
     "Adriangela Diniz Leivas": "imagens/lider-adriangela-diniz-leivas.jpg",
-    "Laura Sperafico Pires Bertó": "imagens/lider-laura-sperafico-pires-berto.jpg"
+    "Laura Sperafico Pires Bertó": "imagens/lider-laura-sperafico-pires-berto.jpg",
+    "Michele Salbego": "imagens/lider-michele-salbego.jpg"
   }
 }
