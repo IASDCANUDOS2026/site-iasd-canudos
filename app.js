@@ -210,7 +210,7 @@ async function main() {
   $('lid-intro').textContent = li.introducao || '';
   const deps = li.departamentos || [];
   $('lideres').innerHTML = (li.foto_grupo ? `<figure class="lid-grupo"><img src="${img(li.foto_grupo)}" alt="Líderes da igreja" loading="lazy">${li.legenda_foto ? `<figcaption>${esc(li.legenda_foto)}</figcaption>` : ''}</figure>` : '')
-    + (deps.length ? `<div class="depgrid">${deps.map(d => `<div class="card depcard">${d.foto ? `<img src="${img(d.foto)}" alt="" loading="lazy">` : ''}<h3>${esc(d.departamento)}</h3>${d.cargo ? `<span class="cargo">${esc(d.cargo)}</span>` : ''}<ul>${(d.nomes || []).map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>`).join('')}</div>`
+    + (deps.length ? `<div class="depgrid">${deps.map(d => `<div class="card depcard">${d.foto ? `<img class="depfoto" src="${img(d.foto)}" alt="Foto: ${esc(d.departamento)}" loading="lazy">` : ''}<h3>${esc(d.departamento)}</h3>${d.cargo ? `<span class="cargo">${esc(d.cargo)}</span>` : ''}<ul>${(d.nomes || []).map(n => { const f = (li.fotos || {})[n.replace(/\s*\(.*\)\s*$/, '')]; return `<li${f ? ' class="cf"' : ''}>${f ? `<img src="${img(f)}" alt="" loading="lazy">` : ''}<span>${esc(n)}</span></li>`; }).join('')}</ul></div>`).join('')}</div>`
       : '<div class="empty">Os líderes de cada departamento vão aparecer aqui. 📷</div>');
 
   // receitas

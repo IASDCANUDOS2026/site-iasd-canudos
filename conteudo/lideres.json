@@ -109,7 +109,7 @@
         "Carlos Marcelo Fabian",
         "Jocelaine Bueno Fabian"
       ],
-      "foto": ""
+      "foto": "imagens/dep-ministerio-da-familia.jpg"
     },
     {
       "departamento": "Ministério da Internet",
@@ -256,5 +256,12 @@
       ],
       "foto": ""
     }
-  ]
+  ],
+  "fotos": {
+    "Nilton Cesar Pires": "imagens/lider-nilton-cesar-pires.jpg",
+    "Gabriel Bueno Fabian": "imagens/lider-gabriel-bueno-fabian.jpg",
+    "Jocelaine Bueno Fabian": "imagens/lider-jocelaine-bueno-fabian.jpg",
+    "Carlos Marcelo Fabian": "imagens/lider-carlos-marcelo-fabian.jpg",
+    "Daniel Valdir Nitsche": "imagens/lider-daniel-valdir-nitsche.jpg"
+  }
 }
