@@ -4,6 +4,14 @@
   "legenda_foto": "",
   "departamentos": [
     {
+      "departamento": "Pastor do distrito",
+      "cargo": "",
+      "nomes": [
+        "Pr. Marcelo Fragoso"
+      ],
+      "foto": ""
+    },
+    {
       "departamento": "Pastor escolar",
       "cargo": "",
       "nomes": [
@@ -272,6 +280,7 @@
     "Carlos Marcelo Fabian": "imagens/lider-carlos-marcelo-fabian.jpg",
     "Daniel Valdir Nitsche": "imagens/lider-daniel-valdir-nitsche.jpg",
     "Pr. Álisson Piúco": "imagens/lider-alisson-piuco.jpg",
-    "Rafael Mensor Nitsche": "imagens/lider-rafael-mensor-nitsche.jpg"
+    "Rafael Mensor Nitsche": "imagens/lider-rafael-mensor-nitsche.jpg",
+    "Pr. Marcelo Fragoso": "imagens/lider-marcelo-fragoso.jpg"
   }
 }
