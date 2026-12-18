@@ -1,27 +1,6 @@
 {
   "pregadores": [
     {
-      "dia": "Sábado, 12/12",
-      "nome": "Coral Jovem NH",
-      "funcao": "Culto especial",
-      "horario": "Culto de adoração • 8h45",
-      "foto": "imagens/cjnh-30.jpg"
-    },
-    {
-      "dia": "Domingo, 13/12",
-      "nome": "Victória Fortes",
-      "funcao": "Culto evangelístico",
-      "horario": "19h30",
-      "foto": "imagens/victoria-fortes.jpg"
-    },
-    {
-      "dia": "Quarta, 16/12",
-      "nome": "Ministério da Mulher",
-      "funcao": "Culto de oração",
-      "horario": "19h30",
-      "foto": "imagens/ministerio-da-mulher.jpg"
-    },
-    {
       "dia": "Sábado, 19/12",
       "nome": "Cyndel Damasceno de Borba",
       "funcao": "Culto de adoração",
@@ -34,6 +13,27 @@
       "funcao": "Culto evangelístico",
       "horario": "19h30",
       "foto": "imagens/alana-schneider.jpg"
+    },
+    {
+      "dia": "Quarta, 23/12",
+      "nome": "Culto de Louvores Natalinos",
+      "funcao": "Noite de adoração e música",
+      "horario": "19h30",
+      "foto": "imagens/louvores-natalinos-circulo.jpg"
+    },
+    {
+      "dia": "Sábado, 26/12",
+      "nome": "José Auri",
+      "funcao": "Culto de adoração",
+      "horario": "8h45",
+      "foto": "imagens/jose-auri.jpg"
+    },
+    {
+      "dia": "Domingo, 27/12",
+      "nome": "Cloeci Bueno do Canto",
+      "funcao": "Culto evangelístico",
+      "horario": "19h30",
+      "foto": "imagens/cloeci-canto-pregador.jpg"
     }
   ]
 }

@@ -1,35 +1,19 @@
 {
-  "subtitulo": "Sábado, 12 de dezembro de 2026.",
+  "subtitulo": "Sábado, 19 de dezembro de 2026.",
   "anuncios": [
-    {
-      "titulo": "Culto especial com o Coral Jovem de Novo Hamburgo",
-      "quando": "Sábado, 12/12 • 8h45",
-      "texto": "Neste sábado, teremos um culto especial com o Coral Jovem de Novo Hamburgo, que celebra 30 anos. Convide alguém para vir com você! Depois do culto, almoço junta-pratos com a liderança e, em seguida, a reunião de Planejamento 2027.",
-      "imagem": "imagens/cantata-cjnh.jpg",
-      "arte_inteira": true,
-      "botoes": []
-    },
-    {
-      "titulo": "Encontros com Saúde: último do ano",
-      "quando": "Sábado, 12/12 • 15h",
-      "texto": "Com o Prof. Carlos Otávio, aqui na IASD Canudos. Tema: \"O 3º remédio de Deus e como curar muitas doenças com ele\".",
-      "imagem": "imagens/encontros-com-saude-12-12.jpg",
-      "arte_inteira": true,
-      "botoes": []
-    },
-    {
-      "titulo": "Mutirão de Natal: última semana",
-      "quando": "Até sábado, 19/12",
-      "texto": "Última semana para doar alimentos! Ainda dá tempo de fazer o Natal de alguém mais feliz. Ainda faltam: feijão, açúcar, farinha de trigo, bolacha, molho de tomate, fubá e óleo de soja. As famílias atendidas virão ao Especial de Natal, no dia 19/12 à tarde, para receber a sua sacola.",
-      "imagem": "imagens/mutirao-natal.jpg",
-      "arte_inteira": true,
-      "botoes": []
-    },
     {
       "titulo": "Especial de Natal de Canudos",
       "quando": "Sábado, 19/12 • 16h",
-      "texto": "Venha celebrar conosco o nascimento de Jesus! Encenação, músicas e sorteios. Convide a sua família e os seus amigos!",
+      "texto": "Programa de encerramento do Natal! Venha celebrar conosco o nascimento de Jesus, com encenação, músicas e sorteios. Convide a sua família e os seus amigos!",
       "imagem": "imagens/especial-natal.jpg",
+      "arte_inteira": true,
+      "botoes": []
+    },
+    {
+      "titulo": "Culto de Louvores Natalinos",
+      "quando": "Quarta, 23/12 • 19h30",
+      "texto": "Uma noite de adoração, música e gratidão celebrando o nascimento de Jesus. Traga sua família e amigos para juntos louvarmos ao Rei dos Reis! Entrada franca.",
+      "imagem": "imagens/louvores-natalinos.jpg",
       "arte_inteira": true,
       "botoes": []
     },
@@ -43,32 +27,6 @@
         {
           "texto": "Fazer a inscrição",
           "link": "https://ingressos.eventodaigreja.com.br/retiro-ministerio-do-homem-anrs-inabalaveis-73dbd1ef"
-        }
-      ]
-    },
-    {
-      "titulo": "Oferta do Pinheirinho",
-      "quando": "Dezembro",
-      "texto": "Pegue um envelope vermelho na árvore de Natal da igreja, coloque a sua oferta e devolva com o coração agradecido. Também dá para ofertar pelo 7me, no departamento da ASA. Toda a oferta vai para a ASA. Dúvidas? Fale com a Adriangela Diniz ou a Jadete Ritter.",
-      "imagem": "imagens/oferta-pinheirinho.jpg",
-      "arte_inteira": true,
-      "botoes": [
-        {
-          "texto": "Ofertar pelo 7me",
-          "link": "https://giving.7me.app/guest-donation/church/49883ad5-325d-4427-9c85-5bbfc478226f"
-        }
-      ]
-    },
-    {
-      "titulo": "Reforma da igreja",
-      "quando": "Faltam R$ 1.877,53",
-      "texto": "Vamos juntos terminar essa obra! Contribua pelo 7me ou no ofertório.",
-      "imagem": "imagens/reforma.jpg",
-      "arte_inteira": false,
-      "botoes": [
-        {
-          "texto": "Contribuir pelo 7me",
-          "link": "https://giving.7me.app/guest-donation/church/49883ad5-325d-4427-9c85-5bbfc478226f"
         }
       ]
     }
