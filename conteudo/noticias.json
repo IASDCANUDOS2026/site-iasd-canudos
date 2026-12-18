@@ -2,9 +2,14 @@
   "noticias": [
     {
       "data": "Dezembro de 2026",
-      "titulo": "Cantata de Natal com o Coral Jovem de Novo Hamburgo",
-      "texto": "No sábado, 12 de dezembro, recebemos o Coral Jovem de Novo Hamburgo, que está celebrando 30 anos de história, para um culto especial com a Cantata de Natal. Foi uma manhã de louvor para lembrar o nascimento de Jesus.\n\nObrigado ao coral e a todos que vieram e trouxeram amigos e familiares!",
-      "imagem": "imagens/cantata-cjnh.jpg"
+      "titulo": "Cantata de Natal e batismos com o Coral Jovem de Novo Hamburgo",
+      "texto": "No sábado, 12 de dezembro, recebemos o Coral Jovem de Novo Hamburgo, que está celebrando 30 anos de história, para um culto especial com a Cantata de Natal. Foi uma manhã de louvor para lembrar o nascimento de Jesus.\n\nE o culto terminou da melhor forma possível: com batismos! Louvamos a Deus pela decisão de cada um que entregou a vida a Jesus nas águas. Sejam muito bem-vindos à família!\n\nObrigado ao coral e a todos que vieram e trouxeram amigos e familiares!",
+      "imagem": "imagens/cantata-cjnh.jpg",
+      "galeria": [
+        "imagens/batismo-2026-12-12-1.jpg",
+        "imagens/batismo-2026-12-12-2.jpg",
+        "imagens/batismo-2026-12-12-3.jpg"
+      ]
     },
     {
       "data": "Dezembro de 2026",
@@ -22,7 +27,15 @@
       "data": "Dezembro de 2026",
       "titulo": "Missão Calebe: jovens consagrados para servir",
       "texto": "No dia 11 de dezembro, a igreja se reuniu para o culto de consagração dos jovens da Missão Calebe, que dedicam parte das férias para servir a comunidade e compartilhar a esperança em Jesus.\n\nOre por esses jovens e pelas pessoas que eles vão encontrar!",
-      "imagem": "imagens/missao-calebe.jpg"
+      "imagem": "imagens/calebe-2026-1.jpg",
+      "galeria": [
+        "imagens/calebe-2026-2.jpg",
+        "imagens/calebe-2026-3.jpg",
+        "imagens/calebe-2026-4.jpg",
+        "imagens/calebe-2026-5.jpg",
+        "imagens/calebe-2026-6.jpg",
+        "imagens/calebe-2026-7.jpg"
+      ]
     },
     {
       "data": "Dezembro de 2026",

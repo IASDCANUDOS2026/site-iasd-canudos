@@ -194,6 +194,7 @@ content:
           - { name: titulo, label: Título, type: string }
           - { name: texto, label: Texto, type: text }
           - { name: imagem, label: Foto, type: image }
+          - { name: galeria, label: "Mais fotos (opcional)", type: image, list: true }
 
   - name: geral
     label: "⚙️ Informações gerais"

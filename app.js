@@ -229,7 +229,7 @@ async function main() {
   setupClubes(cl);
 
   // notícias
-  $('noticias').innerHTML = (no.noticias || []).map(n => `<div class="card">${n.imagem ? `<img src="${img(n.imagem)}" alt="" style="border-radius:16px">` : ''}<span class="tag">${esc(n.data)}</span><h3>${esc(n.titulo)}</h3><p style="white-space:pre-line">${esc(n.texto)}</p></div>`).join('') || '<div class="empty">As notícias da igreja vão aparecer aqui. 📰</div>';
+  $('noticias').innerHTML = (no.noticias || []).map(n => `<div class="card">${n.imagem ? `<img src="${img(n.imagem)}" alt="" style="border-radius:16px">` : ''}<span class="tag">${esc(n.data)}</span><h3>${esc(n.titulo)}</h3><p style="white-space:pre-line">${esc(n.texto)}</p>${(n.galeria || []).length ? `<div class="ngal">${n.galeria.map(f => `<a href="${img(f)}" target="_blank" rel="noopener"><img src="${img(f)}" alt="" loading="lazy"></a>`).join('')}</div>` : ''}</div>`).join('') || '<div class="empty">As notícias da igreja vão aparecer aqui. 📰</div>';
 }
 
 // ---------- Cartão de conexão (visitantes) ----------
