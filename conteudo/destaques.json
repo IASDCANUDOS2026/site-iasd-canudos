@@ -2,6 +2,27 @@
   "subtitulo": "Sábado, 26 de dezembro de 2026.",
   "anuncios": [
     {
+      "titulo": "Oferta do Pinheirinho",
+      "quando": "Dezembro",
+      "texto": "Pegue um envelope vermelho na árvore de Natal da igreja, coloque a sua oferta e devolva com o coração agradecido. Também dá para ofertar pelo 7me, no departamento da ASA. Toda a oferta vai para a ASA. Dúvidas? Fale com a Adriangela Diniz ou a Jadete Ritter.",
+      "imagem": "imagens/oferta-pinheirinho.jpg",
+      "arte_inteira": true,
+      "botoes": [
+        {
+          "texto": "Ofertar pelo 7me",
+          "link": "https://giving.7me.app/guest-donation/church/49883ad5-325d-4427-9c85-5bbfc478226f"
+        }
+      ]
+    },
+    {
+      "titulo": "Vem cantar com a gente: Grupo de Louvor",
+      "quando": "Inscrições abertas",
+      "texto": "Estamos precisando de pessoas para o grupo de louvor. Você canta ou toca algum instrumento? Venha usar seus dons para louvar a Deus! Fale com a Laura.",
+      "imagem": "imagens/grupo-de-louvor.jpg",
+      "arte_inteira": true,
+      "botoes": []
+    },
+    {
       "titulo": "Retiro do Ministério do Homem 2027: Inabaláveis",
       "quando": "Inscrições até 31/12",
       "texto": "Homens, preparem-se para dias de comunhão, aprendizado e fortalecimento espiritual! De 18 a 20 de junho de 2027, no CATRE SC, com o Pr. Arilton de Oliveira, o Pr. Apolo Abráscio (ANRS) e o Pr. Eliéser Vargas (USB). Valor: R$ 600,00, com hospedagem e alimentação (o transporte não está incluso), em até 5x no cartão de crédito.",
