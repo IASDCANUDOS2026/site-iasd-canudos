@@ -1,27 +1,6 @@
 {
   "pregadores": [
     {
-      "dia": "Sábado, 19/12",
-      "nome": "Cyndel Damasceno de Borba",
-      "funcao": "Culto de adoração",
-      "horario": "8h45",
-      "foto": "imagens/cyndel-damaceno.jpg"
-    },
-    {
-      "dia": "Domingo, 20/12",
-      "nome": "Alana Schneider",
-      "funcao": "Culto evangelístico",
-      "horario": "19h30",
-      "foto": "imagens/alana-schneider.jpg"
-    },
-    {
-      "dia": "Quarta, 23/12",
-      "nome": "Culto de Louvores Natalinos",
-      "funcao": "Noite de adoração e música",
-      "horario": "19h30",
-      "foto": "imagens/louvores-natalinos-circulo.jpg"
-    },
-    {
       "dia": "Sábado, 26/12",
       "nome": "José Auri",
       "funcao": "Culto de adoração",

@@ -1,22 +1,6 @@
 {
-  "subtitulo": "Sábado, 19 de dezembro de 2026.",
+  "subtitulo": "Sábado, 26 de dezembro de 2026.",
   "anuncios": [
-    {
-      "titulo": "Especial de Natal de Canudos",
-      "quando": "Sábado, 19/12 • 16h",
-      "texto": "Programa de encerramento do Natal! Venha celebrar conosco o nascimento de Jesus, com encenação, músicas e sorteios. Convide a sua família e os seus amigos!",
-      "imagem": "imagens/especial-natal.jpg",
-      "arte_inteira": true,
-      "botoes": []
-    },
-    {
-      "titulo": "Culto de Louvores Natalinos",
-      "quando": "Quarta, 23/12 • 19h30",
-      "texto": "Uma noite de adoração, música e gratidão celebrando o nascimento de Jesus. Traga sua família e amigos para juntos louvarmos ao Rei dos Reis! Entrada franca.",
-      "imagem": "imagens/louvores-natalinos.jpg",
-      "arte_inteira": true,
-      "botoes": []
-    },
     {
       "titulo": "Retiro do Ministério do Homem 2027: Inabaláveis",
       "quando": "Inscrições até 31/12",
